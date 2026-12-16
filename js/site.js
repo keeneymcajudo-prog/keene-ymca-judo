@@ -1,0 +1,47 @@
+// Keene YMCA Judo Club — small site helpers (no dependencies)
+
+// Mobile menu
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.getElementById('nav');
+if (toggle && nav) {
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+}
+
+// Notice banner: hides itself after the date in data-until (YYYY-MM-DD),
+// so a closure notice never goes stale.
+document.querySelectorAll('.notice[data-until]').forEach(el => {
+  const until = new Date(el.dataset.until + 'T23:59:59');
+  if (isNaN(until) || new Date() > until) el.hidden = true;
+});
+
+// Gallery lightbox
+const box = document.querySelector('.lightbox');
+if (box) {
+  const items = [...document.querySelectorAll('.gallery button[data-full]')];
+  const img = box.querySelector('img');
+  const cap = box.querySelector('p');
+  let i = 0;
+  const show = n => {
+    i = (n + items.length) % items.length;
+    img.src = items[i].dataset.full;
+    img.alt = items[i].querySelector('img').alt;
+    cap.textContent = items[i].dataset.caption || '';
+    box.classList.add('open');
+  };
+  items.forEach((b, n) => b.addEventListener('click', () => show(n)));
+  box.querySelector('.close').addEventListener('click', () => box.classList.remove('open'));
+  box.querySelector('.prev').addEventListener('click', () => show(i - 1));
+  box.querySelector('.next').addEventListener('click', () => show(i + 1));
+  box.addEventListener('click', e => { if (e.target === box) box.classList.remove('open'); });
+  document.addEventListener('keydown', e => {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') box.classList.remove('open');
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+}
+
+document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
