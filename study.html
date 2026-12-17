@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study for Your Next Rank · Keene YMCA Judo Club</title>
+  <meta name="description" content="Flashcards and practice tests for the USJA judo rank exam: general knowledge and Japanese vocabulary.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css?v=20261216223229">
+  <link rel="stylesheet" href="css/study.css?v=20261217100000">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">柔</span>
+      <span class="brand-text"><strong>Keene YMCA Judo</strong><span>Keene, New Hampshire</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="instructors.html">Instructors</a>
+      <a href="news.html">News &amp; Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="resources.html">Resources</a>
+      <a href="visit.html">Visit &amp; Contact</a>
+      <a class="btn" href="https://keeneymca.org/programs-classes/judo/">Try a class</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-head"><div class="wrap">
+  <span class="eyebrow">Rank exam study</span>
+  <h1>Study for your next rank</h1>
+  <p>Flashcards and practice tests for the written part of the USJA rank exam: general knowledge and Japanese vocabulary.</p>
+</div></section>
+
+<section class="block study">
+  <div class="wrap">
+
+    <div class="card rank-picker">
+      <h2>Which rank are you testing for?</h2>
+      <div class="seg" role="group" aria-label="Rank system">
+        <button type="button" data-system="junior">Junior<span class="sub"> ranks (JR1–JR12)</span></button>
+        <button type="button" data-system="senior">Senior<span class="sub"> ranks (kyu to Shodan)</span></button>
+      </div>
+      <label class="select">
+        <span>Rank</span>
+        <select id="rank"></select>
+      </label>
+      <p class="rank-summary" id="rank-summary"></p>
+      <label class="check"><input type="checkbox" id="only-new"> Only what's new for this rank</label>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="cards" aria-selected="true">Flashcards</button>
+      <button type="button" role="tab" data-tab="test" aria-selected="false">Practice test</button>
+      <button type="button" role="tab" data-tab="list" aria-selected="false">Study list</button>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div class="panel" id="panel-cards" role="tabpanel">
+      <div class="panel-bar">
+        <span id="cards-progress" class="muted"></span>
+        <span class="bar-actions">
+          <label class="check small"><input type="checkbox" id="cards-japanese-first"> Japanese first</label>
+          <label class="check small"><input type="checkbox" id="cards-vocab-only"> Vocabulary only</label>
+          <button type="button" class="link-btn" id="cards-restart">Start over</button>
+        </span>
+      </div>
+      <button type="button" class="flashcard" id="flashcard" aria-live="polite">
+        <span class="fc-kind" id="fc-kind"></span>
+        <span class="fc-front" id="fc-front"></span>
+        <span class="fc-back" id="fc-back" hidden></span>
+        <span class="fc-hint" id="fc-hint">Tap the card to see the answer</span>
+      </button>
+      <div class="fc-actions" id="fc-actions" hidden>
+        <button type="button" class="btn dark" id="fc-again">Again <kbd>1</kbd></button>
+        <button type="button" class="btn" id="fc-got">Got it <kbd>2</kbd></button>
+      </div>
+      <div class="done card" id="cards-done" hidden>
+        <h3>Deck finished!</h3>
+        <p>You got through every card. Start over, or try a practice test.</p>
+        <button type="button" class="btn" id="cards-done-restart">Start over</button>
+      </div>
+    </div>
+
+    <!-- PRACTICE TEST -->
+    <div class="panel" id="panel-test" role="tabpanel" hidden>
+      <div class="test-start card" id="test-start">
+        <h3>Practice test</h3>
+        <p id="test-intro"></p>
+        <div class="btn-row">
+          <button type="button" class="btn" data-length="20">Quick test (20 questions)</button>
+          <button type="button" class="btn dark" data-length="all">Full test</button>
+        </div>
+        <p class="muted small">Questions with a written answer are marked by you: read the question, answer out loud or on paper, then check.</p>
+      </div>
+      <div class="test-q card" id="test-q" hidden>
+        <div class="panel-bar"><span id="test-progress" class="muted"></span><span id="test-score" class="muted"></span></div>
+        <p class="tq-kind" id="tq-kind"></p>
+        <h3 class="tq-text" id="tq-text"></h3>
+        <div class="tq-options" id="tq-options"></div>
+        <div class="tq-self" id="tq-self" hidden>
+          <button type="button" class="btn dark" id="tq-show">Show answer</button>
+        </div>
+        <div class="tq-feedback" id="tq-feedback" hidden></div>
+        <div class="btn-row" id="tq-next-row" hidden><button type="button" class="btn" id="tq-next">Next</button></div>
+      </div>
+      <div class="test-result card" id="test-result" hidden>
+        <h3 id="tr-title"></h3>
+        <p id="tr-score" class="tr-score"></p>
+        <div id="tr-missed"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="tr-retry-missed">Practise the ones I missed</button>
+          <button type="button" class="btn dark" id="tr-new">New test</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDY LIST -->
+    <div class="panel" id="panel-list" role="tabpanel" hidden>
+      <div class="panel-bar">
+        <span class="muted">Everything you need to know, with answers.</span>
+        <button type="button" class="link-btn" onclick="window.print()">Print</button>
+      </div>
+      <div id="study-list"></div>
+    </div>
+
+    <p class="muted small source">Questions and vocabulary from the USJA Junior and Senior Rank Examination forms. Pass mark: 70%. The written test can also be given orally or "open book" at your instructor's discretion.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Keene YMCA Judo Club</h3>
+        <p>Judo for kids, teens and adults at the Keene Family YMCA for over 50 years.</p>
+        <p><a href="mailto:keenejudo@gmail.com">keenejudo@gmail.com</a></p>
+      </div>
+      <div>
+        <h3>Find us</h3>
+        <p>Keene Family YMCA<br>200 Summit Road<br>Keene, NH 03431</p>
+        <p><a href="visit.html#directions">Directions</a></p>
+      </div>
+      <div>
+        <h3>Schedule</h3>
+        <ul>
+          <li>Sat 9:00 – Juniors</li>
+          <li>Sat 10:00 – Teens/Adults</li>
+          <li>Wed 6:00 pm – Teens/Adults</li>
+          <li>Wed 7:30 pm – Kata/Technical</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">© <span data-year>2026</span> Keene YMCA Judo Club · Classes held at the Keene Family YMCA</div>
+  </div>
+</footer>
+<script src="js/site.js?v=20261216223229"></script>
+<script src="js/study.js?v=20261217100000"></script>
+</body>
+</html>
