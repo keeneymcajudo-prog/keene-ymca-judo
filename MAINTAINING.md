@@ -44,6 +44,7 @@ Behaviour worth knowing:
 
 - Past events hide themselves the day after their end date. Nothing needs deleting.
 - If the sheet can't be reached (or the URLs in `js/content.js` are blank), the pages show the snapshot of events, news and videos written into `news.html`, `index.html` and `resources.html` as of 2026-12-16.
+- If photos stop appearing, check that `DRIVE.folderId` is the ID of the current "Keene Judo Website Photos" folder (not a deleted or replaced one) and that every album folder says *Anyone with the link* under Share → General access.
 - Drive albums appear above the built-in gallery photos (which stay in `img/`). If Drive can't be reached, only the built-in photos show.
 - Photo captions: the file's Drive *description* if set, otherwise the file name. Camera names (IMG_1234, PXL_…, DSC…) get no caption. Photos in an album are ordered by when they were taken; loose photos in the top folder go in a "Recent photos" album, newest first.
 - After editing `css/site.css` or any `js/*.js`, bump the `?v=` number on their `<link>`/`<script>` tags in every page, or browsers keep serving the cached copy for up to 10 minutes.

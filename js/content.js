@@ -15,7 +15,7 @@ const SHEET = {
 // web addresses (HTTP referrers), so it is safe to have in the page.
 const DRIVE = {
   apiKey: 'AIzaSyAKkYqnDO59n0y3TV7hVhBIz50A8ZAlaOM',    // Google Cloud API key (Drive API, referrer-restricted)
-  folderId: '1e9gEIoDW_GIlWWDSR60N9e4pNaSl449w',  // ID from the folder's link: drive.google.com/drive/folders/<ID>
+  folderId: '1R2B1dhfvrxj8GFAFSwosbdmxgtY1XjcU',  // ID from the folder's link: drive.google.com/drive/folders/<ID>
 };
 
 (() => {
