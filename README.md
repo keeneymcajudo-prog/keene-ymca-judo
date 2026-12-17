@@ -1,5 +1,7 @@
 # Keene YMCA Judo Club website
 
+See **[MAINTAINING.md](MAINTAINING.md)** for how the site is hosted, how events and news are updated, and what's still to do.
+
 Plain HTML/CSS site served by GitHub Pages. No build step: edit a page's `.html` file and commit; the live site updates in a minute or two.
 
 - `index.html` home and class schedule
