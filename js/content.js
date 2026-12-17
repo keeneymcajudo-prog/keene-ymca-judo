@@ -4,9 +4,9 @@
 // one URL per tab. If a URL is blank or the sheet can't be reached, the pages
 // keep the events and news already written into their HTML.
 const SHEET = {
-  events: '',  // published CSV URL of the "Events" tab
-  news: '',    // published CSV URL of the "News" tab
-  videos: '',  // published CSV URL of the "Videos" tab
+  events: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=228165672&single=true&output=csv',  // published CSV URL of the "Events" tab
+  news: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=1311888714&single=true&output=csv',    // published CSV URL of the "News" tab
+  videos: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=1283431501&single=true&output=csv',  // published CSV URL of the "Videos" tab
 };
 
 // Gallery albums come from a shared Google Drive folder: each folder inside it
@@ -14,7 +14,7 @@ const SHEET = {
 // The API key must be restricted to the Google Drive API and to this site's
 // web addresses (HTTP referrers), so it is safe to have in the page.
 const DRIVE = {
-  apiKey: '',    // Google Cloud API key (Drive API, referrer-restricted)
+  apiKey: 'AIzaSyAKkYqnDO59n0y3TV7hVhBIz50A8ZAlaOM',    // Google Cloud API key (Drive API, referrer-restricted)
   folderId: '',  // ID from the folder's link: drive.google.com/drive/folders/<ID>
 };
 

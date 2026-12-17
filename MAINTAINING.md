@@ -62,8 +62,9 @@ The key is visible in the page source; that's expected for a browser key. The re
 
 ## Still to do
 
-- [ ] Upload the starter spreadsheet to Google Drive (club Google account), publish the Events, News and Videos tabs as CSV, and put the three URLs in `js/content.js`.
-- [ ] Create the "Keene Judo Website Photos" folder, share it *Anyone with the link: Viewer*, and the API key above; put both in `js/content.js`.
+- [x] Spreadsheet uploaded and published; Events, News and Videos CSV links set in `js/content.js` (2026-12-16).
+- [x] Drive API key created (restricted to the site and the Drive API) and set in `js/content.js`.
+- [ ] Create the "Keene Judo Website Photos" folder, share it *Anyone with the link: Viewer*, and put its ID in `DRIVE.folderId` in `js/content.js`.
 - [ ] Share the sheet with Ken (Editor).
 - [ ] Confirm whether the Thursday/Tuesday Zoom classes still run (box on `resources.html`).
 - [ ] DNS switch at GoDaddy: `www` CNAME → `keeneymcajudo-prog.github.io`; replace the two `@` A records with `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; turn off domain forwarding. Then set the custom domain `www.keeneymcajudo.net` in the repo's Pages settings and enable HTTPS.
