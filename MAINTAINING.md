@@ -33,8 +33,8 @@ flowchart LR
 | --- | --- | --- |
 | Add an event or news item | Ken / any editor | Add a row in the Google Sheet. Shows on the site within ~5 minutes. |
 | Club-hosted event in the home banner | Ken | Set **Hosted by us = Yes** on the event row. |
-| Closure notice bar at top of pages | Dan | Edit the `<div class="notice" data-until="YYYY-MM-DD">` near the top of each page; it hides itself after that date. |
-| Text, photos, layout | Dan | Edit on github.com or push from a clone; Pages redeploys in ~1 minute. |
+| Closure notice bar at top of pages | Site admin | Edit the `<div class="notice" data-until="YYYY-MM-DD">` near the top of each page; it hides itself after that date. |
+| Text, photos, layout | Site admin | Edit on github.com or push from a clone; Pages redeploys in ~1 minute. |
 
 Behaviour worth knowing:
 
