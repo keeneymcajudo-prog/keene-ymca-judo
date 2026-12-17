@@ -59,7 +59,7 @@ document.querySelectorAll('.event-list').forEach(list => {
 // Home page: show upcoming club-hosted events (marked data-hosted on news.html).
 const clubBanner = document.getElementById('club-events');
 if (clubBanner) {
-  fetch('news.html').then(r => r.ok ? r.text() : '').then(html => {
+  fetch('news.html', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(html => {
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const items = [...doc.querySelectorAll('.event-list li[data-hosted][data-end]')]

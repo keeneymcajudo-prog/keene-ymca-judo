@@ -8,3 +8,5 @@ Plain HTML/CSS site served by GitHub Pages. No build step: edit a page's `.html`
 - `img/` photos (`img/thumb/` = smaller gallery copies)
 
 **Schedule notice banner:** near the top of each page is a `<div class="notice" data-until="YYYY-MM-DD">`. Change the text and date; it hides itself after that date.
+
+**After changing `css/site.css` or `js/site.js`:** bump the `?v=` number on their links in every page (e.g. `site.css?v=202612161930`) so browsers load the new version instead of a cached copy.
