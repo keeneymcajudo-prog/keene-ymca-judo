@@ -10,3 +10,11 @@ Plain HTML/CSS site served by GitHub Pages. No build step: edit a page's `.html`
 **Schedule notice banner:** near the top of each page is a `<div class="notice" data-until="YYYY-MM-DD">`. Change the text and date; it hides itself after that date.
 
 **After changing `css/site.css` or `js/site.js`:** bump the `?v=` number on their links in every page (e.g. `site.css?v=202612161930`) so browsers load the new version instead of a cached copy.
+
+## Events and news come from a Google Sheet
+
+The **Upcoming events** lists and **News** on `news.html`, plus the home page's club-events banner and "Latest news" cards, are loaded from the club's Google Sheet (tabs **Events** and **News**). The sheet's "How to use" tab explains the columns. Edits show on the site within about 5 minutes.
+
+- The two published CSV links are set at the top of `js/content.js` (`SHEET.events`, `SHEET.news`).
+- If the sheet can't be reached, the pages fall back to the events and news written into `news.html` and `index.html`. Those are a snapshot and don't update.
+- Mark an event "Hosted by us = Yes" to put it in the home page banner.

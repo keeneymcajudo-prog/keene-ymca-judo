@@ -6,7 +6,7 @@
   <title>News & Events · Keene YMCA Judo Club</title>
   <meta name="description" content="Tournaments, clinics and club news from the Keene YMCA Judo Club.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=202612162122">
+  <link rel="stylesheet" href="css/site.css?v=202612162134">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +52,7 @@
       <p class="muted">Events near Keene, around the country and around the world. Dates change, so always check the event's own page before you travel. <span class="updated">Gathered December 16, 2026.</span></p>
     </div>
     <div class="grid three events-grid">
-      <div class="card events">
+      <div class="card events" data-group="new england">
         <h3>New England &amp; Northeast</h3>
         <p class="muted sub">Closest to Keene</p>
         <ul class="event-list">
@@ -69,7 +69,7 @@
         <p class="empty muted" hidden>Nothing scheduled right now.</p>
         <p class="sources">Sources: <a href="http://www.jamesemiller.com/schedule.html" target="_blank" rel="noopener">NH Judo</a>, <a href="https://www.usja.net/events" target="_blank" rel="noopener">USJA</a>, <a href="https://www.usajudo.com/events/national-point-tournaments" target="_blank" rel="noopener">USA Judo</a></p>
       </div>
-      <div class="card events">
+      <div class="card events" data-group="national">
         <h3>National</h3>
         <p class="muted sub">USA Judo &amp; USJA championships and camps</p>
         <ul class="event-list">
@@ -86,7 +86,7 @@
         <p class="empty muted" hidden>Nothing scheduled right now.</p>
         <p class="sources">Sources: <a href="https://www.usajudo.com/events/national-point-tournaments" target="_blank" rel="noopener">USA Judo</a>, <a href="https://www.usja.net/events" target="_blank" rel="noopener">USJA</a></p>
       </div>
-      <div class="card events">
+      <div class="card events" data-group="international">
         <h3>International</h3>
         <p class="muted sub">IJF highlights: Grand Slams, Worlds, Pan Am &amp; kata</p>
         <ul class="event-list">
@@ -111,7 +111,7 @@
   <div class="wrap split" style="align-items:start">
     <div>
       <h2>Recent</h2>
-      <ul class="timeline">
+      <ul class="timeline" id="news-recent">
       <li><time>Nov 14, 2026</time><b>Keene YMCA Judo Tournament</b> at the YMCA.</li>
       <li><time>Feb 8, 2025</time><b>Tournament with over 50 players.</b> We received several compliments on how the shiai was run.</li>
       <li><time>Feb 2, 2025</time><b>Katame no Kata clinic</b> at UNH, taught by Ken Durand.</li>
@@ -119,8 +119,8 @@
       <li><time>Summer 2023</time><b>Matt McKibben earns National Referee certification.</b> It took a lot of study and practice and recognizes a high level of refereeing skill. Congratulations, Matt!</li>
       </ul>
       <details class="archive">
-        <summary>Older news (2019–2020)</summary>
-        <ul class="timeline" style="margin-top:14px">
+        <summary>Older news</summary>
+        <ul class="timeline" id="news-archive" style="margin-top:14px">
       <li><time>Mar 8, 2020</time>Wildcat Tournament at UNH.</li>
       <li><time>Feb 23, 2020</time>Kime no Kata clinic taught by Ken Durand at UNH, Durham.</li>
       <li><time>Feb 1, 2020</time><b>Keene YMCA Tournament.</b> Our second very successful tournament of the season: 10 clubs attended, with several excellent ippon both standing and on the ground.</li>
@@ -186,6 +186,7 @@
     <div class="legal">© <span data-year>2026</span> Keene YMCA Judo Club · Classes held at the Keene Family YMCA</div>
   </div>
 </footer>
-<script src="js/site.js?v=202612162122"></script>
+<script src="js/site.js?v=202612162134"></script>
+<script src="js/content.js?v=202612162134"></script>
 </body>
 </html>

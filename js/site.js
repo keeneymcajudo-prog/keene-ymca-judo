@@ -55,30 +55,3 @@ document.querySelectorAll('.event-list').forEach(list => {
   const empty = list.parentElement.querySelector('.empty');
   if (empty && !list.querySelector('li:not([hidden])')) empty.hidden = false;
 });
-
-// Home page: show upcoming club-hosted events (marked data-hosted on news.html).
-const clubBanner = document.getElementById('club-events');
-if (clubBanner) {
-  fetch('news.html', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(html => {
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const items = [...doc.querySelectorAll('.event-list li[data-hosted][data-end]')]
-      .filter(li => new Date(li.dataset.end + 'T23:59:59') >= today)
-      .slice(0, 3);
-    if (!items.length) return;
-    const list = clubBanner.querySelector('.hb-list');
-    items.forEach(li => {
-      const d = new Date(li.dataset.end + 'T12:00:00');
-      const name = li.querySelector('a')?.textContent.trim() || '';
-      const where = li.querySelector('.where')?.textContent.trim() || '';
-      const item = document.createElement('li');
-      item.innerHTML = '<div class="hb-date"><small></small><b></b></div><div><strong></strong><span class="where"></span></div>';
-      item.querySelector('small').textContent = d.toLocaleString('en-US', { month: 'short' });
-      item.querySelector('b').textContent = d.getDate();
-      item.querySelector('strong').textContent = name;
-      item.querySelector('.where').textContent = where;
-      list.appendChild(item);
-    });
-    clubBanner.hidden = false;
-  }).catch(() => {});
-}
