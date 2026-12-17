@@ -6,6 +6,16 @@
 const SHEET = {
   events: '',  // published CSV URL of the "Events" tab
   news: '',    // published CSV URL of the "News" tab
+  videos: '',  // published CSV URL of the "Videos" tab
+};
+
+// Gallery albums come from a shared Google Drive folder: each folder inside it
+// is an album. The folder must be shared "Anyone with the link: Viewer".
+// The API key must be restricted to the Google Drive API and to this site's
+// web addresses (HTTP referrers), so it is safe to have in the page.
+const DRIVE = {
+  apiKey: '',    // Google Cloud API key (Drive API, referrer-restricted)
+  folderId: '',  // ID from the folder's link: drive.google.com/drive/folders/<ID>
 };
 
 (() => {
@@ -179,6 +189,106 @@ const SHEET = {
     }));
   }
 
+  // ---------- videos (Resources page) ----------
+  function renderVideos(rows) {
+    const wrap = document.getElementById('video-groups');
+    if (!wrap) return;
+    const groups = new Map();
+    rows.forEach(r => {
+      if (!r['title'] || !safeLink(r['link'])) return;
+      const cat = r['category'] || 'Videos';
+      if (!groups.has(cat)) groups.set(cat, []);
+      groups.get(cat).push(r);
+    });
+    if (!groups.size) return;
+    wrap.replaceChildren(...[...groups].map(([cat, vids]) => {
+      const card = el('div', 'card video-group');
+      card.append(el('h3', null, cat));
+      const ul = el('ul', 'video-list');
+      vids.forEach(v => {
+        const li = el('li');
+        li.append(link(v['title'], v['link']));
+        if (v['description']) li.append(el('div', 'muted', v['description']));
+        const meta = [v['posted'], v['length']].filter(Boolean).join(' · ');
+        if (meta) li.append(el('div', 'meta', meta));
+        ul.append(li);
+      });
+      card.append(ul);
+      return card;
+    }));
+  }
+
+  // ---------- photos (Gallery page, from Google Drive) ----------
+  const DRIVE_API = 'https://www.googleapis.com/drive/v3/files';
+  async function driveList(query) {
+    const out = []; let pageToken = '';
+    do {
+      const u = new URL(DRIVE_API);
+      u.search = new URLSearchParams({
+        q: query, key: DRIVE.apiKey, pageSize: '1000',
+        fields: 'nextPageToken,files(id,name,mimeType,createdTime,description,imageMediaMetadata(time))',
+        ...(pageToken ? { pageToken } : {}),
+      });
+      const r = await fetch(u, { cache: 'no-cache' });
+      if (!r.ok) throw new Error('Drive ' + r.status);
+      const j = await r.json();
+      out.push(...(j.files || [])); pageToken = j.nextPageToken || '';
+    } while (pageToken);
+    return out;
+  }
+  // "Ken teaching Nage no Kata.jpg" -> "Ken teaching Nage no Kata"; camera names -> no caption.
+  function captionFor(f) {
+    if (f.description) return f.description.trim();
+    const base = f.name.replace(/\.[a-z0-9]{2,5}$/i, '').trim();
+    // Camera/phone names (IMG_1234, PXL_20270206_153012, DSC01234, 20270206_153012, IMG_1234 (1)).
+    if (/^(img|dsc|dscn|pxl|photo|image|screenshot|whatsapp image|signal)?[\s_-]*[\d][\d_\s.-]*(\(\d+\))?$/i.test(base)) return '';
+    return base.replace(/_+/g, ' ').trim();
+  }
+  const photoTime = f => new Date((f.imageMediaMetadata && f.imageMediaMetadata.time
+    ? f.imageMediaMetadata.time.replace(/^(\d{4}):(\d{2}):(\d{2})/, '$1-$2-$3') : '') || f.createdTime);
+  async function loadDriveAlbums() {
+    const isImg = "mimeType contains 'image/' and trashed = false";
+    const [folders, loose] = await Promise.all([
+      driveList(`'${DRIVE.folderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`),
+      driveList(`'${DRIVE.folderId}' in parents and ${isImg}`),
+    ]);
+    folders.sort((a, b) => new Date(b.createdTime) - new Date(a.createdTime));
+    const albums = await Promise.all(folders.map(async f => ({
+      title: f.name,
+      photos: (await driveList(`'${f.id}' in parents and ${isImg}`)).sort((a, b) => photoTime(a) - photoTime(b)),
+    })));
+    if (loose.length) albums.push({ title: 'More photos', photos: loose.sort((a, b) => photoTime(b) - photoTime(a)) });
+    return albums.filter(a => a.photos.length).map(a => ({
+      title: a.title,
+      photos: a.photos.map(p => ({
+        thumb: `https://lh3.googleusercontent.com/d/${p.id}=w640`,
+        full: `https://lh3.googleusercontent.com/d/${p.id}=w1600`,
+        caption: captionFor(p),
+      })),
+    }));
+  }
+  function renderAlbums(albums) {
+    const wrap = document.getElementById('drive-albums');
+    if (!wrap || !albums.length) return;
+    wrap.replaceChildren(...albums.flatMap(a => [
+      el('h2', null, a.title),
+      ...a.photos.map(p => {
+        const fig = el('figure');
+        const btn = el('button');
+        btn.dataset.full = p.full; btn.dataset.caption = p.caption;
+        btn.setAttribute('aria-label', 'Enlarge photo');
+        const im = el('img');
+        im.src = p.thumb; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer';
+        im.alt = p.caption || `${a.title}: Keene YMCA Judo Club`;
+        btn.append(im); fig.append(btn);
+        if (p.caption) fig.append(el('figcaption', null, p.caption));
+        return fig;
+      }),
+    ]));
+    wrap.hidden = false;
+  }
+  window.KeeneJudo = { renderAlbums, loadDriveAlbums, renderVideos, parseCSV, captionFor, DRIVE };
+
   // ---------- run ----------
   const needsEvents = document.getElementById('club-events') || document.querySelector('.events[data-group]');
   const needsNews = document.getElementById('news-recent') || document.getElementById('home-news');
@@ -200,5 +310,11 @@ const SHEET = {
       if (!news.length) return;
       renderNewsPage(news); renderHomeNews(news);
     }).catch(() => { /* keep the news already in the page */ });
+  }
+  if (document.getElementById('video-groups')) {
+    load(SHEET.videos).then(renderVideos).catch(() => { /* keep built-in video list */ });
+  }
+  if (document.getElementById('drive-albums') && DRIVE.apiKey && DRIVE.folderId) {
+    loadDriveAlbums().then(renderAlbums).catch(() => { /* keep built-in gallery only */ });
   }
 })();

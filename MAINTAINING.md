@@ -1,10 +1,11 @@
 # Maintaining the Keene YMCA Judo website
 
-The club website, rebuilt in December 2026 to replace the old Google Site. It is a plain HTML/CSS site hosted free on GitHub Pages. Events and news come from a Google Sheet so instructors (Ken especially) can update them without touching code.
+The club website, rebuilt in December 2026 to replace the old Google Site. It is a plain HTML/CSS site hosted free on GitHub Pages. Events, news and videos come from a Google Sheet, and gallery albums from a shared Google Drive folder, so instructors (Ken especially) can update them without touching code.
 
 ```mermaid
 flowchart LR
-  sheet["Google Sheet<br/>Events · News tabs"] -->|Publish to web, CSV| js["js/content.js<br/>in the visitor's browser"]
+  sheet["Google Sheet<br/>Events · News · Videos tabs"] -->|Publish to web, CSV| js["js/content.js<br/>in the visitor's browser"]
+  drive["Drive folder<br/>Keene Judo Website Photos"] -->|Drive API, read-only key| js
   repo["GitHub repo<br/>keeneymcajudo-prog/keene-ymca-judo"] -->|push to main| pages["GitHub Pages"]
   pages --> site["Live site"]
   js --> site
@@ -18,8 +19,9 @@ flowchart LR
 | Real domain | `keeneymcajudo.net`: registrar **and** DNS at GoDaddy (renews 2028-09-16). Still points at the old Google Site until the DNS switch below. |
 | Code | GitHub repo [keeneymcajudo-prog/keene-ymca-judo](https://github.com/keeneymcajudo-prog/keene-ymca-judo) (public, branch `main`, served from `/`) |
 | GitHub account | `keeneymcajudo-prog` (club account). Add other editors under the repo's Settings → Collaborators. |
-| Events & news | Google Sheet "Keene Judo Website Content" (tabs: *How to use*, *Events*, *News*). Starter file: `Keene Judo Website Content.xlsx`. |
-| Sheet → site link | Published CSV URLs set at the top of `js/content.js` (`SHEET.events`, `SHEET.news`) |
+| Events, news, videos | Google Sheet "Keene Judo Website Content" (tabs: *How to use*, *Events*, *News*, *Videos*). |
+| Sheet → site link | Published CSV URLs set at the top of `js/content.js` (`SHEET.events`, `SHEET.news`, `SHEET.videos`) |
+| Gallery photos | Google Drive folder "Keene Judo Website Photos", shared *Anyone with the link: Viewer*. Folder ID and API key set at the top of `js/content.js` (`DRIVE.folderId`, `DRIVE.apiKey`). |
 | Sign-up / "Try a class" | All buttons go to <https://keeneymca.org/programs-classes/judo/> |
 | Contact | `keenejudo@gmail.com` (instructors' email) |
 
@@ -33,19 +35,35 @@ flowchart LR
 | --- | --- | --- |
 | Add an event or news item | Ken / any editor | Add a row in the Google Sheet. Shows on the site within ~5 minutes. |
 | Club-hosted event in the home banner | Ken | Set **Hosted by us = Yes** on the event row. |
+| Add a video | Ken / any editor | Add a row on the sheet's **Videos** tab (category, title, link). A new category makes a new box on the Resources page. |
+| Add photos | Ken / any editor | Drop them into a folder inside "Keene Judo Website Photos". Each folder is a Gallery album (newest folder first); the file name is the caption. |
 | Closure notice bar at top of pages | Site admin | Edit the `<div class="notice" data-until="YYYY-MM-DD">` near the top of each page; it hides itself after that date. |
 | Text, photos, layout | Site admin | Edit on github.com or push from a clone; Pages redeploys in ~1 minute. |
 
 Behaviour worth knowing:
 
 - Past events hide themselves the day after their end date. Nothing needs deleting.
-- If the sheet can't be reached (or the URLs in `js/content.js` are blank), the pages show the snapshot of events and news written into `news.html`/`index.html` as of 2026-12-16.
+- If the sheet can't be reached (or the URLs in `js/content.js` are blank), the pages show the snapshot of events, news and videos written into `news.html`, `index.html` and `resources.html` as of 2026-12-16.
+- Drive albums appear above the built-in gallery photos (which stay in `img/`). If Drive can't be reached, only the built-in photos show.
+- Photo captions: the file's Drive *description* if set, otherwise the file name. Camera names (IMG_1234, PXL_…, DSC…) get no caption. Photos in an album are ordered by when they were taken; loose photos in the top folder go in a "More photos" album.
 - After editing `css/site.css` or any `js/*.js`, bump the `?v=` number on their `<link>`/`<script>` tags in every page, or browsers keep serving the cached copy for up to 10 minutes.
 - Upcoming-events data was gathered on 2026-12-16 from the NH Judo events page, USJA, USA Judo and the IJF calendar. It does not refresh itself; new events go in the sheet.
 
+## Google API key for the gallery
+
+Created in Google Cloud Console under the club's Google account:
+
+1. Create (or pick) a project, then **APIs & Services → Library → Google Drive API → Enable**.
+2. **APIs & Services → Credentials → Create credentials → API key**.
+3. Edit the key. **Application restrictions:** *Websites*, adding `https://keeneymcajudo-prog.github.io/*`, `https://www.keeneymcajudo.net/*` and `https://keeneymcajudo.net/*`. **API restrictions:** *Restrict key* → *Google Drive API* only.
+4. Put the key in `DRIVE.apiKey` in `js/content.js`.
+
+The key is visible in the page source; that's expected for a browser key. The restrictions mean it only works from the club's site and only reads files that are already public. If it's ever abused, delete it in Credentials and make a new one.
+
 ## Still to do
 
-- [ ] Upload the starter spreadsheet to Google Drive (club Google account), publish the Events and News tabs as CSV, and put the two URLs in `js/content.js`.
+- [ ] Upload the starter spreadsheet to Google Drive (club Google account), publish the Events, News and Videos tabs as CSV, and put the three URLs in `js/content.js`.
+- [ ] Create the "Keene Judo Website Photos" folder, share it *Anyone with the link: Viewer*, and the API key above; put both in `js/content.js`.
 - [ ] Share the sheet with Ken (Editor).
 - [ ] Confirm whether the Thursday/Tuesday Zoom classes still run (box on `resources.html`).
 - [ ] DNS switch at GoDaddy: `www` CNAME → `keeneymcajudo-prog.github.io`; replace the two `@` A records with `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; turn off domain forwarding. Then set the custom domain `www.keeneymcajudo.net` in the repo's Pages settings and enable HTTPS.

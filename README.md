@@ -15,8 +15,8 @@ Plain HTML/CSS site served by GitHub Pages. No build step: edit a page's `.html`
 
 ## Events and news come from a Google Sheet
 
-The **Upcoming events** lists and **News** on `news.html`, plus the home page's club-events banner and "Latest news" cards, are loaded from the club's Google Sheet (tabs **Events** and **News**). The sheet's "How to use" tab explains the columns. Edits show on the site within about 5 minutes.
+The **Upcoming events** lists and **News** on `news.html`, the home page's club-events banner and "Latest news" cards, and the **Videos** on `resources.html` are loaded from the club's Google Sheet (tabs **Events**, **News**, **Videos**). Gallery albums come from a shared Google Drive folder (see MAINTAINING.md). The sheet's "How to use" tab explains the columns. Edits show on the site within about 5 minutes.
 
-- The two published CSV links are set at the top of `js/content.js` (`SHEET.events`, `SHEET.news`).
+- The published CSV links and the Drive folder/API key are set at the top of `js/content.js`.
 - If the sheet can't be reached, the pages fall back to the events and news written into `news.html` and `index.html`. Those are a snapshot and don't update.
 - Mark an event "Hosted by us = Yes" to put it in the home page banner.

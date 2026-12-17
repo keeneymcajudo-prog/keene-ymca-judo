@@ -299,3 +299,7 @@ details.archive summary { cursor: pointer; font-weight: 700; color: var(--mat); 
 .hb-date b { font-size: 1.35rem; }
 .hb-list strong { display: block; }
 .hb-list span.where { font-size: .88rem; color: #ffe3e0; }
+.video-groups { align-items: start; }
+.video-group h3 { margin-bottom: 4px; }
+#drive-albums { display: contents; }
+#drive-albums[hidden] { display: none; }

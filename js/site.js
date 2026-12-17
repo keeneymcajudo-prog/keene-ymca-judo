@@ -20,7 +20,8 @@ document.querySelectorAll('.notice[data-until]').forEach(el => {
 // Gallery lightbox
 const box = document.querySelector('.lightbox');
 if (box) {
-  const items = [...document.querySelectorAll('.gallery button[data-full]')];
+  // Looked up on each click, so photos added later (Drive albums) are included.
+  let items = [];
   const img = box.querySelector('img');
   const cap = box.querySelector('p');
   let i = 0;
@@ -31,7 +32,12 @@ if (box) {
     cap.textContent = items[i].dataset.caption || '';
     box.classList.add('open');
   };
-  items.forEach((b, n) => b.addEventListener('click', () => show(n)));
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.gallery button[data-full]');
+    if (!b) return;
+    items = [...document.querySelectorAll('.gallery button[data-full]')];
+    show(items.indexOf(b));
+  });
   box.querySelector('.close').addEventListener('click', () => box.classList.remove('open'));
   box.querySelector('.prev').addEventListener('click', () => show(i - 1));
   box.querySelector('.next').addEventListener('click', () => show(i + 1));
