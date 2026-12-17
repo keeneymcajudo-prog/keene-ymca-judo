@@ -11,7 +11,7 @@ Plain HTML/CSS site served by GitHub Pages. No build step: edit a page's `.html`
 
 **Schedule notice banner:** near the top of each page is a `<div class="notice" data-until="YYYY-MM-DD">`. Change the text and date; it hides itself after that date.
 
-**After changing `css/site.css` or `js/site.js`:** bump the `?v=` number on their links in every page (e.g. `site.css?v=202612161930`) so browsers load the new version instead of a cached copy.
+**After changing `css/site.css` or `js/site.js`:** bump the `?v=` number on their links in every page to the current date and time down to the second (e.g. `site.css?v=20261216193005`) so browsers load the new version instead of a cached copy.
 
 ## Events and news come from a Google Sheet
 
