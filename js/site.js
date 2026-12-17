@@ -45,3 +45,13 @@ if (box) {
 }
 
 document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+
+// Upcoming events: hide events whose end date (data-end, YYYY-MM-DD) has passed.
+document.querySelectorAll('.event-list').forEach(list => {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  list.querySelectorAll('li[data-end]').forEach(li => {
+    if (new Date(li.dataset.end + 'T23:59:59') < today) li.hidden = true;
+  });
+  const empty = list.parentElement.querySelector('.empty');
+  if (empty && !list.querySelector('li:not([hidden])')) empty.hidden = false;
+});
