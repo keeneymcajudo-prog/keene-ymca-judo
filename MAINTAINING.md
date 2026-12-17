@@ -45,7 +45,7 @@ Behaviour worth knowing:
 - Past events hide themselves the day after their end date. Nothing needs deleting.
 - If the sheet can't be reached (or the URLs in `js/content.js` are blank), the pages show the snapshot of events, news and videos written into `news.html`, `index.html` and `resources.html` as of 2026-12-16.
 - Drive albums appear above the built-in gallery photos (which stay in `img/`). If Drive can't be reached, only the built-in photos show.
-- Photo captions: the file's Drive *description* if set, otherwise the file name. Camera names (IMG_1234, PXL_…, DSC…) get no caption. Photos in an album are ordered by when they were taken; loose photos in the top folder go in a "More photos" album.
+- Photo captions: the file's Drive *description* if set, otherwise the file name. Camera names (IMG_1234, PXL_…, DSC…) get no caption. Photos in an album are ordered by when they were taken; loose photos in the top folder go in a "Recent photos" album, newest first.
 - After editing `css/site.css` or any `js/*.js`, bump the `?v=` number on their `<link>`/`<script>` tags in every page, or browsers keep serving the cached copy for up to 10 minutes.
 - Upcoming-events data was gathered on 2026-12-16 from the NH Judo events page, USJA, USA Judo and the IJF calendar. It does not refresh itself; new events go in the sheet.
 
@@ -64,7 +64,7 @@ The key is visible in the page source; that's expected for a browser key. The re
 
 - [x] Spreadsheet uploaded and published; Events, News and Videos CSV links set in `js/content.js` (2026-12-16).
 - [x] Drive API key created (restricted to the site and the Drive API) and set in `js/content.js`.
-- [ ] Create the "Keene Judo Website Photos" folder, share it *Anyone with the link: Viewer*, and put its ID in `DRIVE.folderId` in `js/content.js`.
+- [x] "Keene Judo Website Photos" folder created, shared as a link viewer, ID set in `js/content.js` (2026-12-16).
 - [ ] Share the sheet with Ken (Editor).
 - [ ] Confirm whether the Thursday/Tuesday Zoom classes still run (box on `resources.html`).
 - [ ] DNS switch at GoDaddy: `www` CNAME → `keeneymcajudo-prog.github.io`; replace the two `@` A records with `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; turn off domain forwarding. Then set the custom domain `www.keeneymcajudo.net` in the repo's Pages settings and enable HTTPS.

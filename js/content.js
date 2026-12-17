@@ -15,7 +15,7 @@ const SHEET = {
 // web addresses (HTTP referrers), so it is safe to have in the page.
 const DRIVE = {
   apiKey: 'AIzaSyAKkYqnDO59n0y3TV7hVhBIz50A8ZAlaOM',    // Google Cloud API key (Drive API, referrer-restricted)
-  folderId: '',  // ID from the folder's link: drive.google.com/drive/folders/<ID>
+  folderId: '1e9gEIoDW_GIlWWDSR60N9e4pNaSl449w',  // ID from the folder's link: drive.google.com/drive/folders/<ID>
 };
 
 (() => {
@@ -257,7 +257,7 @@ const DRIVE = {
       title: f.name,
       photos: (await driveList(`'${f.id}' in parents and ${isImg}`)).sort((a, b) => photoTime(a) - photoTime(b)),
     })));
-    if (loose.length) albums.push({ title: 'More photos', photos: loose.sort((a, b) => photoTime(b) - photoTime(a)) });
+    if (loose.length) albums.push({ title: 'Recent photos', photos: loose.sort((a, b) => photoTime(b) - photoTime(a)) });
     return albums.filter(a => a.photos.length).map(a => ({
       title: a.title,
       photos: a.photos.map(p => ({
