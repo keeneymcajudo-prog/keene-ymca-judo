@@ -1,0 +1,424 @@
+{
+ "_about": "Gokyo no waza (the Kodokan's 40 throws in five groups, 1920 list) as used on the USJA rank forms, List (4-1). English names follow the USJA forms. \"required\" is how many throws each rank must demonstrate; student and coach choose which.",
+ "types": {
+  "te": "Hand technique (Te-waza)",
+  "koshi": "Hip technique (Koshi-waza)",
+  "ashi": "Foot technique (Ashi-waza)",
+  "ma": "Back sacrifice (Ma-sutemi-waza)",
+  "yoko": "Side sacrifice (Yoko-sutemi-waza)"
+ },
+ "required": {
+  "junior": {
+   "names": [
+    "Junior 1st degree (JR1)",
+    "Junior 2nd degree (JR2)",
+    "Junior 3rd degree (JR3)",
+    "Junior 4th degree (JR4)",
+    "Junior 5th degree (JR5)",
+    "Junior 6th degree (JR6)",
+    "Junior 7th degree (JR7)",
+    "Junior 8th degree (JR8)",
+    "Junior 9th degree (JR9)",
+    "Junior 10th degree (JR10)",
+    "Junior 11th degree (JR11)",
+    "Junior 12th degree (JR12)"
+   ],
+   "count": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ]
+  },
+  "senior": {
+   "names": [
+    "Rokkyu (6th kyu)",
+    "Gokyu (5th kyu)",
+    "Yonkyu (4th kyu)",
+    "Sankyu (3rd kyu)",
+    "Nikyu (2nd kyu)",
+    "Ikkyu (1st kyu)",
+    "Shodan (1st dan)"
+   ],
+   "count": [
+    4,
+    8,
+    12,
+    18,
+    24,
+    32,
+    40
+   ]
+  }
+ },
+ "groups": [
+  {
+   "name": "Dai-ikkyo",
+   "en": "First group",
+   "say": "dye eek-kyoh",
+   "kana": "だいいっきょう",
+   "throws": [
+    {
+     "n": 1,
+     "jp": "De-ashi-harai",
+     "en": "Advanced foot sweep",
+     "type": "ashi",
+     "say": "deh ah-shee hah-rye",
+     "kana": "であしはらい"
+    },
+    {
+     "n": 2,
+     "jp": "Hiza-guruma",
+     "en": "Knee wheel",
+     "type": "ashi",
+     "say": "hee-zah goo-roo-mah",
+     "kana": "ひざぐるま"
+    },
+    {
+     "n": 3,
+     "jp": "Sasae-tsurikomi-ashi",
+     "en": "Lifting pulling ankle block",
+     "type": "ashi",
+     "say": "sah-sah-eh tsoo-ree-koh-mee ah-shee",
+     "kana": "ささえつりこみあし"
+    },
+    {
+     "n": 4,
+     "jp": "Uki-goshi",
+     "en": "Floating hip",
+     "type": "koshi",
+     "say": "oo-kee goh-shee",
+     "kana": "うきごし"
+    },
+    {
+     "n": 5,
+     "jp": "O-soto-gari",
+     "en": "Large outer reap",
+     "type": "ashi",
+     "say": "oh soh-toh gah-ree",
+     "kana": "おおそとがり"
+    },
+    {
+     "n": 6,
+     "jp": "O-goshi",
+     "en": "Large hip throw",
+     "type": "koshi",
+     "say": "oh goh-shee",
+     "kana": "おおごし"
+    },
+    {
+     "n": 7,
+     "jp": "O-uchi-gari",
+     "en": "Large inside reap",
+     "type": "ashi",
+     "say": "oh oo-chee gah-ree",
+     "kana": "おおうちがり"
+    },
+    {
+     "n": 8,
+     "jp": "Seoi-nage",
+     "en": "One arm shoulder throw",
+     "type": "te",
+     "say": "seh-oy nah-geh",
+     "kana": "せおいなげ"
+    }
+   ]
+  },
+  {
+   "name": "Dai-nikyo",
+   "en": "Second group",
+   "say": "dye nee-kyoh",
+   "kana": "だいにきょう",
+   "throws": [
+    {
+     "n": 9,
+     "jp": "Ko-soto-gari",
+     "en": "Small outer reap",
+     "type": "ashi",
+     "say": "koh soh-toh gah-ree",
+     "kana": "こそとがり"
+    },
+    {
+     "n": 10,
+     "jp": "Ko-uchi-gari",
+     "en": "Small inner reap",
+     "type": "ashi",
+     "say": "koh oo-chee gah-ree",
+     "kana": "こうちがり"
+    },
+    {
+     "n": 11,
+     "jp": "Koshi-guruma",
+     "en": "Hip wheel",
+     "type": "koshi",
+     "say": "koh-shee goo-roo-mah",
+     "kana": "こしぐるま"
+    },
+    {
+     "n": 12,
+     "jp": "Tsurikomi-goshi",
+     "en": "Lift-pull hip throw",
+     "type": "koshi",
+     "say": "tsoo-ree-koh-mee goh-shee",
+     "kana": "つりこみごし"
+    },
+    {
+     "n": 13,
+     "jp": "Okuri-ashi-harai",
+     "en": "Foot sweep",
+     "type": "ashi",
+     "say": "oh-koo-ree ah-shee hah-rye",
+     "kana": "おくりあしはらい"
+    },
+    {
+     "n": 14,
+     "jp": "Tai-otoshi",
+     "en": "Body drop",
+     "type": "te",
+     "say": "tie oh-toh-shee",
+     "kana": "たいおとし"
+    },
+    {
+     "n": 15,
+     "jp": "Harai-goshi",
+     "en": "Sweeping hip throw",
+     "type": "koshi",
+     "say": "hah-rye goh-shee",
+     "kana": "はらいごし"
+    },
+    {
+     "n": 16,
+     "jp": "Uchi-mata",
+     "en": "Inner thigh throw",
+     "type": "ashi",
+     "say": "oo-chee mah-tah",
+     "kana": "うちまた"
+    }
+   ]
+  },
+  {
+   "name": "Dai-sankyo",
+   "en": "Third group",
+   "say": "dye sahn-kyoh",
+   "kana": "だいさんきょう",
+   "throws": [
+    {
+     "n": 17,
+     "jp": "Ko-soto-gake",
+     "en": "Small outside hook",
+     "type": "ashi",
+     "say": "koh soh-toh gah-keh",
+     "kana": "こそとがけ"
+    },
+    {
+     "n": 18,
+     "jp": "Tsuri-goshi",
+     "en": "Lifting hip throw",
+     "type": "koshi",
+     "say": "tsoo-ree goh-shee",
+     "kana": "つりごし"
+    },
+    {
+     "n": 19,
+     "jp": "Yoko-otoshi",
+     "en": "Side drop",
+     "type": "yoko",
+     "say": "yoh-koh oh-toh-shee",
+     "kana": "よこおとし"
+    },
+    {
+     "n": 20,
+     "jp": "Ashi-guruma",
+     "en": "Leg wheel",
+     "type": "ashi",
+     "say": "ah-shee goo-roo-mah",
+     "kana": "あしぐるま"
+    },
+    {
+     "n": 21,
+     "jp": "Hane-goshi",
+     "en": "Springing hip throw",
+     "type": "koshi",
+     "say": "hah-neh goh-shee",
+     "kana": "はねごし"
+    },
+    {
+     "n": 22,
+     "jp": "Harai-tsurikomi-ashi",
+     "en": "Lift-pull foot sweep",
+     "type": "ashi",
+     "say": "hah-rye tsoo-ree-koh-mee ah-shee",
+     "kana": "はらいつりこみあし"
+    },
+    {
+     "n": 23,
+     "jp": "Tomoe-nage",
+     "en": "Circle throw",
+     "type": "ma",
+     "say": "toh-moh-eh nah-geh",
+     "kana": "ともえなげ"
+    },
+    {
+     "n": 24,
+     "jp": "Kata-guruma",
+     "en": "Shoulder wheel",
+     "type": "te",
+     "say": "kah-tah goo-roo-mah",
+     "kana": "かたぐるま"
+    }
+   ]
+  },
+  {
+   "name": "Dai-yonkyo",
+   "en": "Fourth group",
+   "say": "dye yohn-kyoh",
+   "kana": "だいよんきょう",
+   "throws": [
+    {
+     "n": 25,
+     "jp": "Sumi-gaeshi",
+     "en": "Corner throw",
+     "type": "ma",
+     "say": "soo-mee gah-eh-shee",
+     "kana": "すみがえし"
+    },
+    {
+     "n": 26,
+     "jp": "Tani-otoshi",
+     "en": "Valley drop",
+     "type": "yoko",
+     "say": "tah-nee oh-toh-shee",
+     "kana": "たにおとし"
+    },
+    {
+     "n": 27,
+     "jp": "Hane-makikomi",
+     "en": "Springing wrap-around throw",
+     "type": "yoko",
+     "say": "hah-neh mah-kee-koh-mee",
+     "kana": "はねまきこみ"
+    },
+    {
+     "n": 28,
+     "jp": "Sukui-nage",
+     "en": "Scooping throw",
+     "type": "te",
+     "say": "soo-koo-ee nah-geh",
+     "kana": "すくいなげ"
+    },
+    {
+     "n": 29,
+     "jp": "Utsuri-goshi",
+     "en": "Changing hip throw",
+     "type": "koshi",
+     "say": "oo-tsoo-ree goh-shee",
+     "kana": "うつりごし"
+    },
+    {
+     "n": 30,
+     "jp": "O-guruma",
+     "en": "Large wheel",
+     "type": "ashi",
+     "say": "oh goo-roo-mah",
+     "kana": "おおぐるま"
+    },
+    {
+     "n": 31,
+     "jp": "Soto-makikomi",
+     "en": "Outer wrap-around throw",
+     "type": "yoko",
+     "say": "soh-toh mah-kee-koh-mee",
+     "kana": "そとまきこみ"
+    },
+    {
+     "n": 32,
+     "jp": "Uki-otoshi",
+     "en": "Floating drop",
+     "type": "te",
+     "say": "oo-kee oh-toh-shee",
+     "kana": "うきおとし"
+    }
+   ]
+  },
+  {
+   "name": "Dai-gokyo",
+   "en": "Fifth group",
+   "say": "dye goh-kyoh",
+   "kana": "だいごきょう",
+   "throws": [
+    {
+     "n": 33,
+     "jp": "O-soto-guruma",
+     "en": "Large outer wheel",
+     "type": "ashi",
+     "say": "oh soh-toh goo-roo-mah",
+     "kana": "おおそとぐるま"
+    },
+    {
+     "n": 34,
+     "jp": "Uki-waza",
+     "en": "Floating throw",
+     "type": "yoko",
+     "say": "oo-kee wah-zah",
+     "kana": "うきわざ"
+    },
+    {
+     "n": 35,
+     "jp": "Yoko-wakare",
+     "en": "Side separation",
+     "type": "yoko",
+     "say": "yoh-koh wah-kah-reh",
+     "kana": "よこわかれ"
+    },
+    {
+     "n": 36,
+     "jp": "Yoko-guruma",
+     "en": "Side wheel",
+     "type": "yoko",
+     "say": "yoh-koh goo-roo-mah",
+     "kana": "よこぐるま"
+    },
+    {
+     "n": 37,
+     "jp": "Ushiro-goshi",
+     "en": "Back hip throw",
+     "type": "koshi",
+     "say": "oo-shee-roh goh-shee",
+     "kana": "うしろごし"
+    },
+    {
+     "n": 38,
+     "jp": "Ura-nage",
+     "en": "Back throw",
+     "type": "ma",
+     "say": "oo-rah nah-geh",
+     "kana": "うらなげ"
+    },
+    {
+     "n": 39,
+     "jp": "Sumi-otoshi",
+     "en": "Corner drop",
+     "type": "te",
+     "say": "soo-mee oh-toh-shee",
+     "kana": "すみおとし"
+    },
+    {
+     "n": 40,
+     "jp": "Yoko-gake",
+     "en": "Side body drop",
+     "type": "yoko",
+     "say": "yoh-koh gah-keh",
+     "kana": "よこがけ"
+    }
+   ]
+  }
+ ]
+}
