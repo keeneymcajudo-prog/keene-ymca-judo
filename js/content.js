@@ -17,7 +17,7 @@ const DRIVE = {
   apiKey: 'AIzaSyAKkYqnDO59n0y3TV7hVhBIz50A8ZAlaOM',    // Google Cloud API key (Drive API, referrer-restricted)
   folderId: '1R2B1dhfvrxj8GFAFSwosbdmxgtY1XjcU',  // ID from the folder's link: drive.google.com/drive/folders/<ID>
   // Sensei's Corner: the Drive folder whose Google Docs are the posts (see js/sensei.js).
-  senseiFolderId: '',
+  senseiFolderId: '17JUi6H68zjsA3nDH8GmEatLIWAapicDp',
 };
 
 (() => {

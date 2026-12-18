@@ -72,7 +72,7 @@ The key is visible in the page source; that's expected for a browser key. The re
 - [x] "Keene Judo Website Photos" folder created, shared as a link viewer, ID set in `js/content.js` (2026-12-16).
 - [ ] Share the sheet with Ken (Editor).
 - [ ] Sheet, Events tab: the Link cells of the Referee Clinic (2027-01-30) and Keene YMCA Shiai (2027-02-06) rows still say `mailto:keenejudo@gmail.com`; change them to `mailto:kdurand603@gmail.com` (also check the *How to use* tab).
-- [ ] Create the "Sensei's Corner" Drive folder (Anyone with the link: Viewer; Ken as Editor) and set `DRIVE.senseiFolderId` in `js/content.js`.
+- [x] "Sensei's Corner" Drive folder (`sensei_corner`) created and set in `js/content.js` (2026-12-18).
 - [ ] Confirm whether the Thursday/Tuesday Zoom classes still run (box on `learn.html`).
 - [ ] DNS switch at GoDaddy: `www` CNAME → `keeneymcajudo-prog.github.io`; replace the two `@` A records with `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; turn off domain forwarding. Then set the custom domain `www.keeneymcajudo.net` in the repo's Pages settings and enable HTTPS.
 - [ ] Verify the domain in GitHub (account Settings → Pages) to stop anyone else claiming it.
