@@ -140,8 +140,8 @@
 
   async function showList() {
     let posts;
-    try { posts = await listPosts(); } catch (e) { return message(list, 'Posts from Sensei Ken Durand and others will appear here. Check back soon.'); }
-    if (!posts.length) return message(list, 'Posts from Sensei Ken Durand and others will appear here. Check back soon.');
+    try { posts = await listPosts(); } catch (e) { return message(list, 'Posts from Sensei Ken Durand, our instructors and guests will appear here. Check back soon.'); }
+    if (!posts.length) return message(list, 'Posts from Sensei Ken Durand, our instructors and guests will appear here. Check back soon.');
     // Full previews for the 10 newest; older posts as a list of titles.
     const recent = posts.slice(0, 10), older = posts.slice(10);
     const bodies = await Promise.all(recent.map(p => fetchDoc(p.id).catch(() => null)));
