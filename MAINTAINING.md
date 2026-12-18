@@ -77,3 +77,11 @@ The key is visible in the page source; that's expected for a browser key. The re
 - [ ] DNS switch at GoDaddy: `www` CNAME → `keeneymcajudo-prog.github.io`; replace the two `@` A records with `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; turn off domain forwarding. Then set the custom domain `www.keeneymcajudo.net` in the repo's Pages settings and enable HTTPS.
 - [ ] Verify the domain in GitHub (account Settings → Pages) to stop anyone else claiming it.
 - [ ] Unpublish the old Google Site once the new one is live on the domain.
+- [ ] After the domain switch, add `https://www.keeneymcajudo.net/*` (and the bare domain) to the Drive API key's allowed HTTP referrers in Google Cloud, or the Gallery and Sensei's Corner stop loading.
+- [ ] Share the "Keene Judo Website Photos" folder with Ken (Editor).
+- [ ] Events tab: add a **Flyer** column header (right of *Source*) and mention it on the *How to use* tab.
+- [ ] Flyer date: the uploaded flyer is for the Nov 14, 2026 shiai (past); get the Feb 6, 2027 flyer PDF from Ken.
+- [ ] Update Ken's editor guide (PDF) with a Sensei's Corner section once the folder exists, then give the guide to Ken.
+- [ ] Turn on two-factor sign-in for the `keeneymcajudo-prog` GitHub account.
+- [ ] Decide the commit author identity for future commits (e.g. the club account's GitHub noreply address).
+- [ ] Study app ideas (not started): a written-exam mode and an examiner's technical checklist from the USJA forms.
