@@ -39,7 +39,7 @@
     { "n": 18, "q": "Which Kata is considered most useful for learning throwing techniques?", "a": "Nage-no-kata (forms of throwing)", "say": [["Nage-no-kata", "nah-geh noh kah-tah", "なげのかた"]] },
     { "n": 19, "q": "Which Kata is considered most useful for learning grappling techniques?", "a": "Katame-no-kata (forms of grappling)", "say": [["Katame-no-kata", "kah-tah-meh noh kah-tah", "かためのかた"]] },
     { "n": 20, "q": "What is the ultimate goal of Judo as defined by Dr. Kano?", "options": ["To win at any cost", "To become a great Judo player", "The harmonious development and eventual perfection of human character"], "correct": [2] },
-    { "n": 21, "q": "Name the six senior kyu ranks and their belt colors, from highest to lowest.", "a": "", "review": true },
+    { "n": 21, "q": "Name the six senior kyu ranks and their belt colors, from highest to lowest.", "a": "Ikkyu (1st kyu): brown. Nikyu (2nd kyu): brown. Sankyu (3rd kyu): brown. Yonkyu (4th kyu): green. Gokyu (5th kyu): orange. Rokkyu (6th kyu): yellow.", "say": [["Ikkyu", "eek-kyoo", "いっきゅう"], ["Nikyu", "nee-kyoo", "にきゅう"], ["Sankyu", "sahn-kyoo", "さんきゅう"], ["Yonkyu", "yohn-kyoo", "よんきゅう"], ["Gokyu", "goh-kyoo", "ごきゅう"], ["Rokkyu", "rohk-kyoo", "ろっきゅう"]] },
     { "n": 22, "q": "What year was Judo first introduced into the summer Olympic Games?", "a": "1964 (Tokyo)" },
     { "n": 23, "q": "Who were the four men on the first U.S. Olympic Judo team?", "a": "Jim Bregman, Ben Campbell, George Harris and Paul Maruyama (Tokyo 1964)", "review": true },
     { "n": 24, "q": "Which American was the first to win an Olympic medal in Judo, and what place did he win?", "a": "Jim Bregman: bronze (3rd place), 1964", "review": true },
