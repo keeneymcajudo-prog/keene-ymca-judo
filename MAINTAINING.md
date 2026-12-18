@@ -22,12 +22,14 @@ flowchart LR
 | Events, news, videos | Google Sheet "Keene Judo Website Content" (tabs: *How to use*, *Events*, *News*, *Videos*). |
 | Sheet → site link | Published CSV URLs set at the top of `js/content.js` (`SHEET.events`, `SHEET.news`, `SHEET.videos`) |
 | Gallery photos | Google Drive folder "Keene Judo Website Photos", shared *Anyone with the link: Viewer*. Folder ID and API key set at the top of `js/content.js` (`DRIVE.folderId`, `DRIVE.apiKey`). |
+| Sensei's Corner posts | Google Drive folder "Sensei's Corner", shared *Anyone with the link: Viewer*, Ken as Editor. Each Google Doc in it is a post. Folder ID in `js/content.js` (`DRIVE.senseiFolderId`); code in `js/sensei.js`. |
 | Sign-up / "Try a class" | All buttons go to <https://keeneymca.org/programs-classes/judo/> |
+| Membership and cost | The Keene YMCA handles membership, cost and registration questions. At this time judo is free for YMCA members (said on the Visit FAQ and every page's "Come try a class" box). |
 | Contact | Ken's email `kdurand603@gmail.com` is the contact address on every page (footer, Visit, tournaments, news fallback). The club's `keenejudo@gmail.com` is no longer shown. |
 
 ## Pages
 
-`index.html` (home, schedule, club-events banner, latest news) · `instructors.html` · `news.html` (upcoming events in three columns, news timeline, Google Calendar embed) · `gallery.html` · `learn.html` (Learning hub: rank-study tools, videos, Zoom workouts, crosswords, links; it used to be `resources.html`, which now redirects) · `tournaments.html` (events we host, from the sheet's hosted rows with their flyers; usual shiai arrangements; the waiver, `docs/tournament-waiver.pdf`) · `study.html` (rank exam flashcards, practice tests and study list; questions in `data/study.json`) · `nage-waza.html` (Gokyo and Shinmeisho throws with rank requirements; `data/nage-waza.json`) · `visit.html` (contact, map, first class, FAQ, directions).
+`index.html` (home, schedule, club-events banner, latest news) · `instructors.html` · `news.html` (upcoming events in three columns, news timeline, Google Calendar embed) · `gallery.html` · `learn.html` (Learning hub: rank-study tools, videos, Zoom workouts, crosswords, links; it used to be `resources.html`, which now redirects) · `tournaments.html` (events we host, from the sheet's hosted rows with their flyers; usual shiai arrangements; the waiver, `docs/tournament-waiver.pdf`) · `study.html` (rank exam flashcards, practice tests and study list; questions in `data/study.json`) · `nage-waza.html` (Gokyo and Shinmeisho throws with rank requirements; `data/nage-waza.json`) · `visit.html` (contact, map, first class, FAQ, directions) · `sensei.html` (Sensei's Corner: posts from Google Docs; a single post is `sensei.html?post=<doc id>`; the newest post also shows under "Latest news" on the home page).
 
 ## How content gets updated
 
@@ -37,6 +39,7 @@ flowchart LR
 | Club-hosted event in the home banner | Ken | Set **Hosted by us = Yes** on the event row. It also appears on `tournaments.html`. |
 | Tournament flyer | Ken | Upload the flyer PDF to Google Drive, share it *Anyone with the link: Viewer*, and paste its link into the event row's **Flyer** column (add that column header to the Events tab if it isn't there). The flyer shows on `tournaments.html` under that event. |
 | Add a video | Ken / any editor | Add a row on the sheet's **Videos** tab (category, title, link). A new category makes a new box on the Learning page. |
+| Write a Sensei's Corner post | Ken | Create a Google Doc in the "Sensei's Corner" folder. The doc's name is the title; the date is the day it was created, or start the name with a date (`2026-11-14 Fall tournament`) to set it. Headings, bold, italics, lists, links (e.g. to a Keene Sentinel article) and pictures carry over. Start the name with `Draft` to keep it hidden until it's ready. Shows on the site as soon as it's saved. |
 | Add photos | Ken / any editor | Drop them into a folder inside "Keene Judo Website Photos". Each folder is a Gallery album (newest folder first); the file name is the caption. |
 | Closure notice bar at top of pages | Site admin | Edit the `<div class="notice" data-until="YYYY-MM-DD">` near the top of each page; it hides itself after that date. |
 | Text, photos, layout | Site admin | Edit on github.com or push from a clone; Pages redeploys in ~1 minute. |
@@ -68,6 +71,8 @@ The key is visible in the page source; that's expected for a browser key. The re
 - [x] Drive API key created (restricted to the site and the Drive API) and set in `js/content.js`.
 - [x] "Keene Judo Website Photos" folder created, shared as a link viewer, ID set in `js/content.js` (2026-12-16).
 - [ ] Share the sheet with Ken (Editor).
+- [ ] Sheet, Events tab: the Link cells of the Referee Clinic (2027-01-30) and Keene YMCA Shiai (2027-02-06) rows still say `mailto:keenejudo@gmail.com`; change them to `mailto:kdurand603@gmail.com` (also check the *How to use* tab).
+- [ ] Create the "Sensei's Corner" Drive folder (Anyone with the link: Viewer; Ken as Editor) and set `DRIVE.senseiFolderId` in `js/content.js`.
 - [ ] Confirm whether the Thursday/Tuesday Zoom classes still run (box on `learn.html`).
 - [ ] DNS switch at GoDaddy: `www` CNAME → `keeneymcajudo-prog.github.io`; replace the two `@` A records with `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; turn off domain forwarding. Then set the custom domain `www.keeneymcajudo.net` in the repo's Pages settings and enable HTTPS.
 - [ ] Verify the domain in GitHub (account Settings → Pages) to stop anyone else claiming it.

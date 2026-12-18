@@ -5,6 +5,7 @@ See **[MAINTAINING.md](MAINTAINING.md)** for how the site is hosted, how events 
 Plain HTML/CSS site served by GitHub Pages. No build step: edit a page's `.html` file and commit; the live site updates in a minute or two.
 
 - `index.html` home and class schedule
+- `sensei.html` Sensei's Corner: posts are Google Docs in a Drive folder (`js/sensei.js`, see MAINTAINING.md)
 - `instructors.html`, `news.html`, `gallery.html`, `learn.html` (Learning), `visit.html`
 - Learning section: `study.html` (rank exam flashcards and practice tests, `data/study.json`, `js/study.js`) and `nage-waza.html` (throws, `data/nage-waza.json`, `js/nage-waza.js`); both use `css/study.css`. `resources.html` and `gokyo.html` are redirects to the renamed pages.
 - `css/site.css` styles · `js/site.js` menu, gallery viewer, notice banner
