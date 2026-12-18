@@ -27,7 +27,7 @@ flowchart LR
 
 ## Pages
 
-`index.html` (home, schedule, club-events banner, latest news) · `instructors.html` · `news.html` (upcoming events in three columns, news timeline, Google Calendar embed) · `gallery.html` · `resources.html` (videos, Zoom workouts, crosswords, links) · `visit.html` (contact, map, first class, FAQ, directions).
+`index.html` (home, schedule, club-events banner, latest news) · `instructors.html` · `news.html` (upcoming events in three columns, news timeline, Google Calendar embed) · `gallery.html` · `learn.html` (Learning hub: rank-study tools, videos, Zoom workouts, crosswords, links; it used to be `resources.html`, which now redirects) · `study.html` (rank exam flashcards, practice tests and study list; questions in `data/study.json`) · `nage-waza.html` (Gokyo and Shinmeisho throws with rank requirements; `data/nage-waza.json`) · `visit.html` (contact, map, first class, FAQ, directions).
 
 ## How content gets updated
 
@@ -43,7 +43,7 @@ flowchart LR
 Behaviour worth knowing:
 
 - Past events hide themselves the day after their end date. Nothing needs deleting.
-- If the sheet can't be reached (or the URLs in `js/content.js` are blank), the pages show the snapshot of events, news and videos written into `news.html`, `index.html` and `resources.html` as of 2026-12-16.
+- If the sheet can't be reached (or the URLs in `js/content.js` are blank), the pages show the snapshot of events, news and videos written into `news.html`, `index.html` and `learn.html` as of 2026-12-16.
 - If photos stop appearing, check that `DRIVE.folderId` is the ID of the current "Keene Judo Website Photos" folder (not a deleted or replaced one) and that every album folder says *Anyone with the link* under Share → General access.
 - Drive albums appear above the built-in gallery photos (which stay in `img/`). If Drive can't be reached, only the built-in photos show.
 - Photo captions: the file's Drive *description* if set, otherwise the file name. Camera names (IMG_1234, PXL_…, DSC…) get no caption. Photos in an album are ordered by when they were taken; loose photos in the top folder go in a "Recent photos" album, newest first.
@@ -67,7 +67,7 @@ The key is visible in the page source; that's expected for a browser key. The re
 - [x] Drive API key created (restricted to the site and the Drive API) and set in `js/content.js`.
 - [x] "Keene Judo Website Photos" folder created, shared as a link viewer, ID set in `js/content.js` (2026-12-16).
 - [ ] Share the sheet with Ken (Editor).
-- [ ] Confirm whether the Thursday/Tuesday Zoom classes still run (box on `resources.html`).
+- [ ] Confirm whether the Thursday/Tuesday Zoom classes still run (box on `learn.html`).
 - [ ] DNS switch at GoDaddy: `www` CNAME → `keeneymcajudo-prog.github.io`; replace the two `@` A records with `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; turn off domain forwarding. Then set the custom domain `www.keeneymcajudo.net` in the repo's Pages settings and enable HTTPS.
 - [ ] Verify the domain in GitHub (account Settings → Pages) to stop anyone else claiming it.
 - [ ] Unpublish the old Google Site once the new one is live on the domain.
