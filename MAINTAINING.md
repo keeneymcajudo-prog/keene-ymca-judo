@@ -36,6 +36,7 @@ flowchart LR
 | Change | Who | How |
 | --- | --- | --- |
 | Add an event or news item | Ken / any editor | Add a row in the Google Sheet. Shows on the site within ~5 minutes. |
+| Which events are listed | — | Since 2026-12-18 `news.html` lists only **Group = New England** rows (the New England & Northeast card). National and international events are not kept in the sheet any more: a links card points to the USA Judo, USJA and IJF calendars and JudoTV. Old National/International rows are simply ignored. |
 | Club-hosted event in the home banner | Ken | Set **Hosted by us = Yes** on the event row. It also appears on `tournaments.html`. |
 | Tournament flyer | Ken | Upload the flyer PDF to the **Flyer_Folder** Drive folder (shared *Anyone with the link: Viewer*, so its files are too), copy the PDF's link, and paste it into the event row's **Flyer** column (column J of the Events tab). The flyer shows on `tournaments.html` under that event. |
 | Add a video | Ken / any editor | Add a row on the sheet's **Videos** tab (category, title, link). A new category makes a new box on the Learning page. |

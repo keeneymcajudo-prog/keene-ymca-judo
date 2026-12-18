@@ -311,7 +311,15 @@ details.archive summary { cursor: pointer; font-weight: 700; color: var(--mat); 
 [id] { scroll-margin-top: 84px; }
 
 /* ---------- upcoming events ---------- */
-.events-grid { align-items: start; }
+.events-grid { align-items: start; grid-template-columns: 1.6fr 1fr; }
+.events-links .sub { font-size: .88rem; margin-top: -4px; }
+.link-list { list-style: none; padding: 0; margin: 0; }
+.link-list li { padding: 12px 0; border-top: 1px dashed var(--line); }
+.link-list li:first-child { border-top: 0; }
+.link-list a { font-weight: 700; color: var(--ink); text-decoration: none; }
+.link-list a:hover { color: var(--red); text-decoration: underline; }
+.link-list .where { font-size: .88rem; color: var(--ink-2); }
+@media (max-width: 900px) { .events-grid { grid-template-columns: 1fr; } }
 .events .sub { font-size: .88rem; margin-top: -4px; }
 .event-list { list-style: none; padding: 0; margin: 0; }
 .event-list li { display: grid; grid-template-columns: 6.2em 1fr; gap: 10px; padding: 12px 0; border-top: 1px dashed var(--line); }
