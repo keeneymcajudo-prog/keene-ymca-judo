@@ -23,7 +23,7 @@ flowchart LR
 | Sheet → site link | Published CSV URLs set at the top of `js/content.js` (`SHEET.events`, `SHEET.news`, `SHEET.videos`) |
 | Gallery photos | Google Drive folder "Keene Judo Website Photos", shared *Anyone with the link: Viewer*. Folder ID and API key set at the top of `js/content.js` (`DRIVE.folderId`, `DRIVE.apiKey`). |
 | Sign-up / "Try a class" | All buttons go to <https://keeneymca.org/programs-classes/judo/> |
-| Contact | `keenejudo@gmail.com` (instructors' email) |
+| Contact | Ken's email `kdurand603@gmail.com` is the contact address on every page (footer, Visit, tournaments, news fallback). The club's `keenejudo@gmail.com` is no longer shown. |
 
 ## Pages
 
