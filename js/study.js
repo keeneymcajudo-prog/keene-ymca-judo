@@ -13,6 +13,35 @@
     onlyNew: state.onlyNew, jpFirst: state.jpFirst, vocabOnly: state.vocabOnly }));
   let DATA;
 
+  // ---------- pronunciation: respelling on screen, optional read-aloud ----------
+  // The 🔊 buttons only show when the device has a Japanese voice (most phones and
+  // tablets do). They read the kana spelling, which a Japanese voice says correctly.
+  const synth = window.speechSynthesis;
+  let jaVoice = null;
+  function pickVoice() {
+    jaVoice = synth ? synth.getVoices().find(v => /^ja([-_]|$)/i.test(v.lang)) || null : null;
+    document.body.classList.toggle('can-speak', !!jaVoice);
+  }
+  if (synth) { pickVoice(); synth.addEventListener?.('voiceschanged', pickVoice); }
+  function speak(kana) {
+    if (!jaVoice || !kana) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(kana); u.voice = jaVoice; u.lang = jaVoice.lang; u.rate = 0.8;
+    synth.speak(u);
+  }
+  function speakBtn(kana, label = '') {
+    const b = el('button', 'speak', '🔊' + (label ? ' ' + label : '')); b.type = 'button';
+    b.title = 'Hear it in Japanese'; b.setAttribute('aria-label', 'Hear it in Japanese');
+    b.addEventListener('click', e => { e.stopPropagation(); speak(kana); });
+    return b;
+  }
+  function sayEl(item, withButton) {
+    if (!item.say) return null;
+    const s = el('span', 'say'); s.append(el('span', 'say-label', 'Sounds like: '), item.say);
+    if (withButton && item.kana) s.append(' ', speakBtn(item.kana));
+    return s;
+  }
+
   // ---------- items for the chosen rank ----------
   const levelOf = (n, cutoffs) => cutoffs.findIndex(c => n <= c);
   function allItems(system) {
@@ -22,10 +51,13 @@
       const answer = mc ? q.correct.map(i => q.options[i]).join(' and ') : (q.a || '');
       return { id: 'k' + q.n, kind: 'knowledge', n: q.n, level: levelOf(q.n, r.knowledgeCutoffs),
         front: q.q, back: answer, options: mc ? q.options : null, correct: mc ? q.correct : null,
-        pending: !answer, review: !!q.review };
+        pending: !answer, review: !!q.review,
+        say: q.say ? q.say.map(([t, s]) => q.say.length > 1 ? `${t}: ${s}` : s).join(' · ') : null,
+        kana: q.say ? q.say.map(x => x[2]).join('、') : null };
     });
     const v = DATA.vocab.map(w => ({ id: 'v' + w.n, kind: 'vocab', n: w.n, level: levelOf(w.n, r.vocabCutoffs),
-      front: w.en, back: w.jp, also: w.also, note: w.note, pending: false, review: !!w.review }));
+      front: w.en, back: w.jp, also: w.also, note: w.note, pending: false, review: !!w.review,
+      say: w.say, kana: w.kana }));
     return [...k, ...v];
   }
   function itemsForRank({ includePending = false } = {}) {
@@ -65,17 +97,20 @@
   }
   function nextCard() {
     card = deck.shift(); flipped = false;
-    if (!card) { $('flashcard').hidden = true; $('fc-actions').hidden = true; $('cards-done').hidden = false; $('cards-progress').textContent = ''; return; }
+    if (!card) { $('fc-speak').hidden = true; $('flashcard').hidden = true; $('fc-actions').hidden = true; $('cards-done').hidden = false; $('cards-progress').textContent = ''; return; }
     const vocab = card.kind === 'vocab', reverse = vocab && state.jpFirst;
     $('fc-kind').textContent = vocab ? (reverse ? 'What does this mean?' : 'Say it in Japanese') : 'General knowledge';
-    $('fc-front').textContent = reverse ? card.back : card.front;
+    const front = $('fc-front'); front.replaceChildren(reverse ? card.back : card.front);
+    if (reverse && card.say) front.append(el('small', 'say', card.say));
     const back = $('fc-back'); back.replaceChildren(reverse ? card.front : card.back);
     back.classList.toggle('long', !vocab && card.back.length > 60);
     if (vocab && !reverse && card.also) back.append(el('small', null, 'Also: ' + card.also));
+    if (!reverse && card.say) back.append(el('small', 'say', (vocab ? '' : 'Sounds like: ') + card.say));
     back.hidden = true; $('fc-hint').hidden = false; $('fc-actions').hidden = true;
+    $('fc-speak').hidden = !(card.kana && reverse);
     $('cards-progress').textContent = `${deck.length + 1} card${deck.length ? 's' : ''} left · ${doneCount} learned`;
   }
-  function flip() { if (!card || flipped) return; flipped = true; $('fc-back').hidden = false; $('fc-hint').hidden = true; $('fc-actions').hidden = false; }
+  function flip() { if (!card || flipped) return; flipped = true; $('fc-back').hidden = false; $('fc-hint').hidden = true; $('fc-actions').hidden = false; $('fc-speak').hidden = !card.kana; }
   function grade(gotIt) {
     if (!card || !flipped) return;
     if (gotIt) doneCount++;
@@ -161,6 +196,7 @@
     const q = test.qs[test.i];
     $('tq-self').hidden = true;
     const f = $('tq-feedback'); f.className = 'tq-feedback'; f.replaceChildren(el('b', null, 'Answer'), q.item.back);
+    const say = sayEl(q.item, true); if (say) f.append(say);
     const row = el('div', 'btn-row');
     const yes = el('button', 'btn', 'I got it right'), no = el('button', 'btn dark', 'I got it wrong');
     yes.type = no.type = 'button';
@@ -177,6 +213,7 @@
       f.className = 'tq-feedback ' + (ok ? 'right' : 'wrong');
       f.replaceChildren(el('b', null, ok ? 'Correct!' : 'Not quite.'), q.item.kind === 'vocab'
         ? `${q.item.front} = ${q.item.back}${q.item.also ? ' (also ' + q.item.also + ')' : ''}` : 'Answer: ' + q.item.back);
+      const say = sayEl(q.item, true); if (say) f.append(say);
     } else f.className = 'tq-feedback ' + (ok ? 'right' : 'wrong');
     f.hidden = false;
     $('tq-next').textContent = test.i + 1 < test.qs.length ? 'Next' : 'See my score';
@@ -197,7 +234,9 @@
     if (test.missed.length) {
       m.append(el('p', null, 'Ones to review:'));
       const ul = el('ul', 'missed-list');
-      test.missed.forEach(it => { const li = el('li'); li.append(it.front + ' — ', el('b', null, it.back)); ul.append(li); });
+      test.missed.forEach(it => { const li = el('li'); li.append(it.front + ' — ', el('b', null, it.back));
+        const say = sayEl(it, true); if (say) li.append(say);
+        ul.append(li); });
       m.append(ul);
     }
     $('tr-retry-missed').hidden = !test.missed.length;
@@ -220,7 +259,10 @@
           tr.append(el('td', null, `${i.n}. ${i.front}`));
           const a = el('td', 'ans');
           if (i.pending) a.append(el('span', 'pending', 'Answer to be confirmed: ask your instructor'));
-          else a.append(i.back + (i.also ? ` (also ${i.also})` : ''));
+          else {
+            a.append(i.back + (i.also ? ` (also ${i.also})` : ''));
+            const say = sayEl(i, true); if (say) a.append(say);
+          }
           tr.append(a); t.append(tr);
         });
         g.append(t); out.append(g);
@@ -246,6 +288,7 @@
     $('cards-restart').addEventListener('click', startCards);
     $('cards-done-restart').addEventListener('click', startCards);
     $('flashcard').addEventListener('click', flip);
+    $('fc-speak-btn').addEventListener('click', () => card && speak(card.kana));
     $('fc-again').addEventListener('click', () => grade(false));
     $('fc-got').addEventListener('click', () => grade(true));
     document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
@@ -261,6 +304,7 @@
         if (e.key === ' ' || e.key === 'Enter') { if (!flipped) { e.preventDefault(); flip(); } }
         else if (e.key === '1') grade(false);
         else if (e.key === '2') grade(true);
+        else if (e.key === 's' && card && !$('fc-speak').hidden) speak(card.kana);
       } else if (state.tab === 'test' && test && !$('test-q').hidden) {
         const q = test.qs[test.i], n = parseInt(e.key, 10);
         if (q.options && n >= 1 && n <= q.options.length && !test.answered) pick(n - 1);

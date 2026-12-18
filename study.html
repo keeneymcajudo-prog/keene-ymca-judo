@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css?v=20261216223229">
-  <link rel="stylesheet" href="css/study.css?v=20261217100000">
+  <link rel="stylesheet" href="css/study.css?v=20261217191254">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,6 +58,20 @@
       <label class="check"><input type="checkbox" id="only-new"> Only what's new for this rank</label>
     </div>
 
+    <details class="say-tips">
+      <summary>How to say the Japanese words</summary>
+      <p>Each word has a “sounds like” spelling, for example <b>O-soto-gari</b> sounds like <i>oh soh-toh gah-ree</i>.</p>
+      <ul>
+        <li><b>a</b> = “ah” as in <i>father</i> · <b>i</b> = “ee” as in <i>see</i> · <b>u</b> = “oo” as in <i>moon</i> · <b>e</b> = “eh” as in <i>bed</i> · <b>o</b> = “oh” as in <i>go</i></li>
+        <li><b>ei</b> = “ay” as in <i>say</i> (Rei, Sensei) · <b>ai</b> = “eye” (Tai, Harai)</li>
+        <li>Give every syllable the same weight. Japanese has no strong stress like English.</li>
+        <li>The <b>r</b> is a light tap of the tongue, between an English r and d.</li>
+        <li>A double letter (Ippon, Matte) gets a tiny pause before it.</li>
+      </ul>
+      <p class="speak-note">Tap <b>🔊</b> to hear a word read aloud in Japanese.</p>
+      <p class="no-speak-note muted small">On phones and tablets a 🔊 button also appears to hear each word. It needs a Japanese voice on the device, which this one doesn't seem to have.</p>
+    </details>
+
     <div class="tabs" role="tablist">
       <button type="button" role="tab" data-tab="cards" aria-selected="true">Flashcards</button>
       <button type="button" role="tab" data-tab="test" aria-selected="false">Practice test</button>
@@ -80,6 +94,7 @@
         <span class="fc-back" id="fc-back" hidden></span>
         <span class="fc-hint" id="fc-hint">Tap the card to see the answer</span>
       </button>
+      <div class="fc-speak" id="fc-speak" hidden><button type="button" class="speak" id="fc-speak-btn">🔊 Hear it <kbd>S</kbd></button></div>
       <div class="fc-actions" id="fc-actions" hidden>
         <button type="button" class="btn dark" id="fc-again">Again <kbd>1</kbd></button>
         <button type="button" class="btn" id="fc-got">Got it <kbd>2</kbd></button>
@@ -166,6 +181,6 @@
   </div>
 </footer>
 <script src="js/site.js?v=20261216223229"></script>
-<script src="js/study.js?v=20261217100000"></script>
+<script src="js/study.js?v=20261217191254"></script>
 </body>
 </html>

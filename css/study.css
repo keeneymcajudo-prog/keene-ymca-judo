@@ -36,6 +36,22 @@
 .fc-actions .btn { min-width: 140px; justify-content: center; }
 .done { text-align: center; margin-top: 16px; }
 
+/* Pronunciation */
+.say { display: block; font-size: .9rem; font-weight: 500; font-style: italic; color: var(--muted, #5b6170); margin-top: 4px; }
+.fc-front .say { font-size: 1rem; margin-top: 8px; }
+.fc-back .say { font-size: 1rem; }
+.say-label { font-style: normal; }
+.speak { display: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px; font: inherit; font-style: normal; font-size: .9rem; cursor: pointer; color: var(--ink); vertical-align: middle; }
+.speak:hover { border-color: var(--mat); }
+.can-speak .speak { display: inline-block; }
+.fc-speak { text-align: center; margin-top: 12px; }
+.fc-speak .speak { padding: 8px 18px; font-size: 1rem; font-weight: 600; }
+body:not(.can-speak) .fc-speak, .can-speak .no-speak-note, body:not(.can-speak) .speak-note { display: none; }
+.say-tips { margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; }
+.say-tips summary { font-weight: 600; cursor: pointer; color: var(--mat); }
+.say-tips ul { margin: 8px 0; padding-left: 20px; display: grid; gap: 4px; }
+.say-tips p { margin: 8px 0; }
+
 /* Practice test */
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 .btn-row .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
@@ -85,7 +101,7 @@
 }
 
 @media print {
-  .site-header, .site-footer, .page-head, .rank-picker, .tabs, .panel-bar, #panel-cards, #panel-test, .source, .skip { display: none !important; }
+  .site-header, .site-footer, .page-head, .rank-picker, .tabs, .panel-bar, #panel-cards, #panel-test, .source, .skip, .say-tips, .speak { display: none !important; }
   #panel-list { display: block !important; }
   .list-group { break-inside: avoid; }
 }
