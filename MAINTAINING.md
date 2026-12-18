@@ -84,8 +84,8 @@ The key is visible in the page source; that's expected for a browser key. The re
 - [ ] Update Ken's editor guide (PDF) with a Sensei's Corner section once the folder exists, then give the guide to Ken.
 - [ ] Turn on two-factor sign-in for the `keeneymcajudo-prog` GitHub account.
 - [ ] Decide the commit author identity for future commits (e.g. the club account's GitHub noreply address).
-- [ ] Study app idea (not started): a technical checklist per rank from the USJA forms' technical demonstration lists.
 
 ## Ideas for later
 
 - Written-exam mode for the study page (a printable/on-screen test in the USJA paper-exam format). Not needed now (Dan, 2026-12-18); may revisit.
+- Technical checklist per rank for the study page, built from the technical demonstration lists in the USJA rank exam forms (throws, counters, pins and escapes, chokes, arm locks, etc.). Parked 2026-12-18.
