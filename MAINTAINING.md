@@ -82,7 +82,8 @@ The key is visible in the page source; that's expected for a browser key. The re
 - [x] Events tab: **Flyer** column added (column J), and `Flyer_Folder` Drive folder created for flyer PDFs (2026-12-18).
 - [ ] Mention the Flyer column and Flyer_Folder on the sheet's *How to use* tab.
 - [ ] Flyer date: the uploaded flyer is for the Nov 14, 2026 shiai (past); get the Feb 6, 2027 flyer PDF from Ken.
-- [ ] Update Ken's editor guide (PDF) with a Sensei's Corner section once the folder exists, then give the guide to Ken.
+- [x] Ken's editor guide (PDF, kept outside this repo) updated with Flyer_Folder and a Sensei's Corner page (2026-12-18).
+- [ ] Give the guide to Ken. Test a Sensei's Corner post with a picture first (pictures from Docs not yet tried on the live site).
 - [ ] Turn on two-factor sign-in for the `keeneymcajudo-prog` GitHub account.
 - [ ] Decide the commit author identity for future commits (e.g. the club account's GitHub noreply address).
 
