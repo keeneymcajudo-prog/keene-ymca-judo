@@ -95,7 +95,7 @@ const DRIVE = {
         label: r['date shown'] || (start ? rangeLabel(start, end) : ''),
         name: r['event'], where: r['location'], link: r['link'],
         group: (r['group'] || '').toLowerCase(),
-        hosted: yes(r['hosted by us']), source: r['source'],
+        hosted: yes(r['hosted by us']), source: r['source'], flyer: r['flyer'] || '',
       };
     }).filter(e => e.start && e.name && e.end >= today)
       .sort((a, b) => a.start - b.start);
@@ -148,6 +148,53 @@ const DRIVE = {
       return li;
     }));
     banner.hidden = items.length === 0;
+  }
+
+  // ---------- hosted events page (tournaments.html) ----------
+  // A Google Drive link in the "Flyer" column (or a Drive file link in "Link") shows that PDF.
+  function driveFileId(v) {
+    const m = (v || '').match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/);
+    return m ? m[1] : '';
+  }
+  function renderHosted(events) {
+    const box = document.getElementById('hosted-events');
+    if (!box) return;
+    const items = events.filter(e => e.hosted);
+    if (!items.length) {
+      box.replaceChildren(el('p', 'callout', 'Our next event hasn’t been announced yet. Check back here or on News & Events.'));
+      return;
+    }
+    box.replaceChildren(...items.map(e => {
+      const card = el('article', 'card hosted-event');
+      const date = el('div', 'he-date');
+      date.append(el('small', null, MONTHS[e.start.getMonth()]), el('b', null, e.start.getDate()), el('span', null, e.start.getFullYear()));
+      const body = el('div', 'he-body');
+      body.append(el('h3', null, e.name));
+      const when = el('p', 'he-when', e.label + (e.where ? ' · ' + e.where : ''));
+      body.append(when);
+      const links = el('div', 'he-links');
+      const fid = driveFileId(e.flyer) || driveFileId(e.link);
+      if (fid) {
+        const a = el('a', 'btn', 'Open the flyer (PDF)');
+        a.href = `https://drive.google.com/file/d/${fid}/view`; a.target = '_blank'; a.rel = 'noopener';
+        links.append(a);
+      }
+      const more = safeLink(e.link);
+      if (more && !(fid && driveFileId(e.link) === fid)) {
+        const a = link(more.startsWith('mailto:') ? 'Email us about it' : 'More information', e.link);
+        a.classList.add('btn', 'dark'); links.append(a);
+      }
+      const w = el('a', 'btn ghost-dark', 'Waiver'); w.href = '#waiver'; links.append(w);
+      body.append(links);
+      card.append(date, body);
+      if (fid) {
+        const f = el('iframe', 'he-flyer');
+        f.src = `https://drive.google.com/file/d/${fid}/preview`;
+        f.title = 'Flyer for ' + e.name; f.loading = 'lazy'; f.allow = 'autoplay';
+        card.append(f);
+      }
+      return card;
+    }));
   }
 
   // ---------- news ----------
@@ -290,17 +337,17 @@ const DRIVE = {
   window.KeeneJudo = { renderAlbums, loadDriveAlbums, renderVideos, parseCSV, captionFor, DRIVE };
 
   // ---------- run ----------
-  const needsEvents = document.getElementById('club-events') || document.querySelector('.events[data-group]');
+  const needsEvents = document.getElementById('club-events') || document.querySelector('.events[data-group]') || document.getElementById('hosted-events');
   const needsNews = document.getElementById('news-recent') || document.getElementById('home-news');
 
   if (needsEvents) {
     load(SHEET.events).then(rows => {
       const ev = eventsFromRows(rows);
-      renderEventLists(ev); renderBanner(ev);
+      renderEventLists(ev); renderBanner(ev); renderHosted(ev);
     }).catch(async () => {
-      // Sheet not available: banner falls back to the events in news.html.
-      if (document.getElementById('club-events')) {
-        try { renderBanner(await eventsFromNewsPage()); } catch (e) { /* leave hidden */ }
+      // Sheet not available: banner and hosted list fall back to the events in news.html.
+      if (document.getElementById('club-events') || document.getElementById('hosted-events')) {
+        try { const ev = await eventsFromNewsPage(); renderBanner(ev); renderHosted(ev); } catch (e) { renderHosted([]); }
       }
     });
   }

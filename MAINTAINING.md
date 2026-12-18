@@ -27,15 +27,16 @@ flowchart LR
 
 ## Pages
 
-`index.html` (home, schedule, club-events banner, latest news) · `instructors.html` · `news.html` (upcoming events in three columns, news timeline, Google Calendar embed) · `gallery.html` · `learn.html` (Learning hub: rank-study tools, videos, Zoom workouts, crosswords, links; it used to be `resources.html`, which now redirects) · `study.html` (rank exam flashcards, practice tests and study list; questions in `data/study.json`) · `nage-waza.html` (Gokyo and Shinmeisho throws with rank requirements; `data/nage-waza.json`) · `visit.html` (contact, map, first class, FAQ, directions).
+`index.html` (home, schedule, club-events banner, latest news) · `instructors.html` · `news.html` (upcoming events in three columns, news timeline, Google Calendar embed) · `gallery.html` · `learn.html` (Learning hub: rank-study tools, videos, Zoom workouts, crosswords, links; it used to be `resources.html`, which now redirects) · `tournaments.html` (events we host, from the sheet's hosted rows with their flyers; usual shiai arrangements; the waiver, `docs/tournament-waiver.pdf`) · `study.html` (rank exam flashcards, practice tests and study list; questions in `data/study.json`) · `nage-waza.html` (Gokyo and Shinmeisho throws with rank requirements; `data/nage-waza.json`) · `visit.html` (contact, map, first class, FAQ, directions).
 
 ## How content gets updated
 
 | Change | Who | How |
 | --- | --- | --- |
 | Add an event or news item | Ken / any editor | Add a row in the Google Sheet. Shows on the site within ~5 minutes. |
-| Club-hosted event in the home banner | Ken | Set **Hosted by us = Yes** on the event row. |
-| Add a video | Ken / any editor | Add a row on the sheet's **Videos** tab (category, title, link). A new category makes a new box on the Resources page. |
+| Club-hosted event in the home banner | Ken | Set **Hosted by us = Yes** on the event row. It also appears on `tournaments.html`. |
+| Tournament flyer | Ken | Upload the flyer PDF to Google Drive, share it *Anyone with the link: Viewer*, and paste its link into the event row's **Flyer** column (add that column header to the Events tab if it isn't there). The flyer shows on `tournaments.html` under that event. |
+| Add a video | Ken / any editor | Add a row on the sheet's **Videos** tab (category, title, link). A new category makes a new box on the Learning page. |
 | Add photos | Ken / any editor | Drop them into a folder inside "Keene Judo Website Photos". Each folder is a Gallery album (newest folder first); the file name is the caption. |
 | Closure notice bar at top of pages | Site admin | Edit the `<div class="notice" data-until="YYYY-MM-DD">` near the top of each page; it hides itself after that date. |
 | Text, photos, layout | Site admin | Edit on github.com or push from a clone; Pages redeploys in ~1 minute. |
