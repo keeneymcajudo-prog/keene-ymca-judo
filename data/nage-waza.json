@@ -1,5 +1,5 @@
 {
- "_about": "Gokyo no waza (the Kodokan's 40 throws in five groups, 1920 list) as used on the USJA rank forms, List (4-1). English names follow the USJA forms. \"required\" is how many throws each rank must demonstrate; student and coach choose which.",
+ "_about": "Kodokan throwing techniques (nage-waza) for the club's Nage Waza page: the Gokyo no waza (40 throws in five groups, 1920 list) as used on the USJA rank forms, List (4-1), plus the Kodokan's 20 Shinmeisho no waza (2017 list). English names follow the USJA forms where they have one. \"required\" is how many throws each rank must demonstrate; student and coach choose which.",
  "types": {
   "te": "Hand technique (Te-waza)",
   "koshi": "Hip technique (Koshi-waza)",
@@ -125,12 +125,13 @@
     {
      "n": 8,
      "jp": "Seoi-nage",
-     "en": "One arm shoulder throw",
+     "en": "Shoulder throw",
      "type": "te",
      "say": "seh-oy nah-geh",
      "kana": "せおいなげ"
     }
-   ]
+   ],
+   "set": "gokyo"
   },
   {
    "name": "Dai-nikyo",
@@ -202,7 +203,8 @@
      "say": "oo-chee mah-tah",
      "kana": "うちまた"
     }
-   ]
+   ],
+   "set": "gokyo"
   },
   {
    "name": "Dai-sankyo",
@@ -274,7 +276,8 @@
      "say": "kah-tah goo-roo-mah",
      "kana": "かたぐるま"
     }
-   ]
+   ],
+   "set": "gokyo"
   },
   {
    "name": "Dai-yonkyo",
@@ -346,7 +349,8 @@
      "say": "oo-kee oh-toh-shee",
      "kana": "うきおとし"
     }
-   ]
+   ],
+   "set": "gokyo"
   },
   {
    "name": "Dai-gokyo",
@@ -417,6 +421,179 @@
      "type": "yoko",
      "say": "yoh-koh gah-keh",
      "kana": "よこがけ"
+    }
+   ],
+   "set": "gokyo"
+  },
+  {
+   "name": "Shinmeisho no waza",
+   "en": "Newly recognized techniques",
+   "set": "shinmeisho",
+   "say": "sheen-may-shoh noh wah-zah",
+   "kana": "しんめいしょうのわざ",
+   "intro": "Twenty throws the Kodokan has recognized since the Gokyo was set: first named in 1982, with the list updated in 1997 and 2017. The USJA rank forms ask for Gokyo throws, so check with your coach before choosing one of these for your exam.",
+   "throws": [
+    {
+     "n": 41,
+     "jp": "Morote-gari",
+     "en": "Two-hand reap",
+     "type": "te",
+     "say": "moh-roh-teh gah-ree",
+     "kana": "もろてがり"
+    },
+    {
+     "n": 42,
+     "jp": "Kuchiki-taoshi",
+     "en": "Dead tree drop",
+     "type": "te",
+     "say": "koo-chee-kee tah-oh-shee",
+     "kana": "くちきたおし"
+    },
+    {
+     "n": 43,
+     "jp": "Kibisu-gaeshi",
+     "en": "Heel trip reversal",
+     "type": "te",
+     "say": "kee-bee-soo gah-eh-shee",
+     "kana": "きびすがえし"
+    },
+    {
+     "n": 44,
+     "jp": "Uchi-mata-sukashi",
+     "en": "Inner thigh slip (void) throw",
+     "type": "te",
+     "say": "oo-chee mah-tah soo-kah-shee",
+     "kana": "うちまたすかし"
+    },
+    {
+     "n": 45,
+     "jp": "Tsubame-gaeshi",
+     "en": "Swallow counter",
+     "type": "ashi",
+     "say": "tsoo-bah-meh gah-eh-shee",
+     "kana": "つばめがえし"
+    },
+    {
+     "n": 46,
+     "jp": "Ko-uchi-gaeshi",
+     "en": "Small inner reap counter",
+     "type": "te",
+     "say": "koh oo-chee gah-eh-shee",
+     "kana": "こうちがえし"
+    },
+    {
+     "n": 47,
+     "jp": "O-uchi-gaeshi",
+     "en": "Large inner reap counter",
+     "type": "ashi",
+     "say": "oh oo-chee gah-eh-shee",
+     "kana": "おおうちがえし"
+    },
+    {
+     "n": 48,
+     "jp": "O-soto-gaeshi",
+     "en": "Large outer reap counter",
+     "type": "ashi",
+     "say": "oh soh-toh gah-eh-shee",
+     "kana": "おおそとがえし"
+    },
+    {
+     "n": 49,
+     "jp": "Harai-goshi-gaeshi",
+     "en": "Sweeping hip throw counter",
+     "type": "ashi",
+     "say": "hah-rye goh-shee gah-eh-shee",
+     "kana": "はらいごしがえし"
+    },
+    {
+     "n": 50,
+     "jp": "Uchi-mata-gaeshi",
+     "en": "Inner thigh throw counter",
+     "type": "ashi",
+     "say": "oo-chee mah-tah gah-eh-shee",
+     "kana": "うちまたがえし"
+    },
+    {
+     "n": 51,
+     "jp": "Hane-goshi-gaeshi",
+     "en": "Springing hip throw counter",
+     "type": "ashi",
+     "say": "hah-neh goh-shee gah-eh-shee",
+     "kana": "はねごしがえし"
+    },
+    {
+     "n": 52,
+     "jp": "Kani-basami",
+     "en": "Scissors (crab) throw",
+     "type": "yoko",
+     "say": "kah-nee bah-sah-mee",
+     "kana": "かにばさみ",
+     "note": "Not allowed in competition"
+    },
+    {
+     "n": 53,
+     "jp": "O-soto-makikomi",
+     "en": "Large outer wrap-around throw",
+     "type": "yoko",
+     "say": "oh soh-toh mah-kee-koh-mee",
+     "kana": "おおそとまきこみ"
+    },
+    {
+     "n": 54,
+     "jp": "Kawazu-gake",
+     "en": "One-leg entanglement",
+     "type": "yoko",
+     "say": "kah-wah-zoo gah-keh",
+     "kana": "かわずがけ",
+     "note": "Not allowed in competition"
+    },
+    {
+     "n": 55,
+     "jp": "Harai-makikomi",
+     "en": "Sweeping wrap-around throw",
+     "type": "yoko",
+     "say": "hah-rye mah-kee-koh-mee",
+     "kana": "はらいまきこみ"
+    },
+    {
+     "n": 56,
+     "jp": "Uchi-mata-makikomi",
+     "en": "Inner thigh wrap-around throw",
+     "type": "yoko",
+     "say": "oo-chee mah-tah mah-kee-koh-mee",
+     "kana": "うちまたまきこみ"
+    },
+    {
+     "n": 57,
+     "jp": "Sode-tsurikomi-goshi",
+     "en": "Sleeve lift-pull hip throw",
+     "type": "koshi",
+     "say": "soh-deh tsoo-ree-koh-mee goh-shee",
+     "kana": "そでつりこみごし"
+    },
+    {
+     "n": 58,
+     "jp": "Ippon-seoi-nage",
+     "en": "One arm shoulder throw",
+     "type": "te",
+     "say": "eep-pohn seh-oy nah-geh",
+     "kana": "いっぽんせおいなげ"
+    },
+    {
+     "n": 59,
+     "jp": "Obi-tori-gaeshi",
+     "en": "Belt grab counter",
+     "type": "te",
+     "say": "oh-bee toh-ree gah-eh-shee",
+     "kana": "おびとりがえし"
+    },
+    {
+     "n": 60,
+     "jp": "Ko-uchi-makikomi",
+     "en": "Small inner wrap-around throw",
+     "type": "yoko",
+     "say": "koh oo-chee mah-kee-koh-mee",
+     "kana": "こうちまきこみ"
     }
    ]
   }

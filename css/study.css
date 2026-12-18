@@ -119,9 +119,16 @@ body:not(.can-speak) .fc-speak, .can-speak .no-speak-note, body:not(.can-speak) 
 .g-type.t-ashi { background: #edf7ee; border-color: #c6e3c8; }
 .g-type.t-ma { background: #fff6e0; border-color: #efdca8; }
 .g-type.t-yoko { background: #f4eefa; border-color: #dccdee; }
-.g-group { margin-top: 30px; }
-.g-group h2 { margin: 0; font-size: 1.3rem; }
-.g-group h2 .g-en { font-weight: 500; color: var(--muted, #5b6170); font-size: 1rem; }
+.g-group { margin-top: 26px; }
+.g-group.g-set { margin-top: 44px; }
+.g-set { margin-top: 44px; padding-top: 18px; border-top: 2px solid var(--line); }
+.g-set h2 { margin: 0; font-size: 1.55rem; }
+.g-set > .say { margin: 2px 0 0; }
+.g-group h2, .g-group h3 { margin: 0; font-size: 1.25rem; }
+.g-group h3 { font-size: 1.15rem; }
+.g-en { font-weight: 500; color: var(--muted, #5b6170); font-size: 1rem; }
+.g-set-intro { margin: 8px 0 14px; max-width: 70ch; }
+.g-note { font-size: .78rem; font-weight: 700; color: var(--red); }
 .g-group > .say { margin: 2px 0 12px; }
 .g-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
 .g-throw { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
