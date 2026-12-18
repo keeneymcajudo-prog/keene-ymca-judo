@@ -352,7 +352,7 @@ details.archive summary { cursor: pointer; font-weight: 700; color: var(--mat); 
 .post-card h2 a:hover { color: var(--red); }
 .post-card p { margin: 4px 0 0; }
 .post-card .more { font-weight: 700; margin-top: 6px; }
-.post-thumb { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+.post-thumb { width: 100%; max-height: 300px; object-fit: cover; object-position: center 25%; border-radius: 10px; margin-bottom: 10px; }
 .post-archive ul { list-style: none; padding: 0; margin: 12px 0 0; }
 .post-archive li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .post-archive time { color: var(--ink-2); font-size: .9rem; }

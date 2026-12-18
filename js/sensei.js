@@ -90,8 +90,9 @@
         copy(n, a); out.append(a); continue;
       }
       if (tag === 'IMG') {
+        // Docs export embeds pictures as data: URLs; linked ones are https.
         const src = n.getAttribute('src') || '';
-        if (!/^https:\/\//i.test(src)) continue;
+        if (!/^(https:\/\/|data:image\/(png|jpeg|gif|webp);base64,)/i.test(src)) continue;
         const img = el('img'); img.src = src; img.alt = n.getAttribute('alt') || ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
         out.append(img); continue;
       }
@@ -139,8 +140,8 @@
 
   async function showList() {
     let posts;
-    try { posts = await listPosts(); } catch (e) { return message(list, 'Posts from Sensei Ken will appear here. Check back soon.'); }
-    if (!posts.length) return message(list, 'Posts from Sensei Ken will appear here. Check back soon.');
+    try { posts = await listPosts(); } catch (e) { return message(list, 'Posts from our senseis will appear here. Check back soon.'); }
+    if (!posts.length) return message(list, 'Posts from our senseis will appear here. Check back soon.');
     // Full previews for the 10 newest; older posts as a list of titles.
     const recent = posts.slice(0, 10), older = posts.slice(10);
     const bodies = await Promise.all(recent.map(p => fetchDoc(p.id).catch(() => null)));
