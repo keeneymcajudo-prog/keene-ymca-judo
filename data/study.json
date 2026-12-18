@@ -24,7 +24,7 @@
     { "n": 3, "q": "What is the name of the school he founded?", "options": ["Epizoundes", "Kodokan", "Budokan", "Shudokan"], "correct": [1], "say": [["Kodokan", "koh-doh-kahn", "こうどうかん"]] },
     { "n": 4, "q": "What is the date of the founding of Judo?", "options": ["1881", "1882", "1910", "1886"], "correct": [1] },
     { "n": 5, "q": "What are the two principles of Kodokan Judo as defined by Dr. Kano? (Choose two.)", "options": ["Maximum efficiency – Seiryoku Zenyo", "Mutual benefit and welfare – Jita Kyoei", "Win at any cost", "Never admit defeat"], "correct": [0, 1], "say": [["Seiryoku Zenyo", "say-ryoh-koo zen-yoh", "せいりょく ぜんよう"], ["Jita Kyoei", "jee-tah kyoh-ay", "じた きょうえい"]] },
-    { "n": 6, "q": "How long have unarmed combat martial arts been practiced in Japan?", "options": ["600 to 1000 years", "500 to 800 years", "600 to 1500 years"], "correct": [], "review": true },
+    { "n": 6, "q": "How long have unarmed combat martial arts been practiced in Japan?", "options": ["600 to 1000 years", "500 to 800 years", "600 to 1500 years"], "correct": [0] },
     { "n": 7, "q": "What was unarmed combat called in Japan before Judo?", "options": ["Jujitsu", "Kungfu", "Karate", "Boxing"], "correct": [0], "say": [["Jujitsu", "joo-jit-soo", "じゅうじゅつ"]] },
     { "n": 8, "q": "How many degrees are there currently in the USJA junior and senior rank systems?", "a": "Junior: 12 degrees. Senior: 16 (6 kyu ranks and 10 dan ranks).", "review": true },
     { "n": 9, "q": "List the junior belt colors in order (do not list white).", "a": "", "review": true },
