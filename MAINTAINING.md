@@ -42,7 +42,7 @@ flowchart LR
 | Tournament flyer | Ken | Upload the flyer PDF to the **Flyer_Folder** Drive folder (shared *Anyone with the link: Viewer*, so its files are too), copy the PDF's link, and paste it into the event row's **Flyer** column (column J of the Events tab). The flyer shows on `tournaments.html` under that event. |
 | Add a video | Ken / any editor | Add a row on the sheet's **Videos** tab (category, title, link). A new category makes a new box on the Learning page. |
 | Write a Sensei's Corner post | Ken | Create a Google Doc in the "Sensei's Corner" folder. The doc's name is the title; the date is the day it was created, or start the name with a date (`2026-11-14 Fall tournament`) to set it. Headings, bold, italics, lists, links (e.g. to a Keene Sentinel article) and pictures carry over. Start the name with `Draft` to keep it hidden until it's ready. Shows on the site as soon as it's saved. |
-| Add photos | Ken / any editor | Drop them into a folder inside "Keene Judo Website Photos". Each folder is a Gallery album (newest folder first); the file name is the caption. |
+| Add photos | Ken / any editor | Drop them into a folder inside "Keene Judo Website Photos". Each folder is a Gallery album; the file name is the caption. Albums are newest at the top, oldest at the bottom, placed by the year in the folder name ("2026 Pedro's Challenge", "Clinic in 2000", "2003-06 Camp" for a month too); a folder with no year counts as the date it was created in Drive. |
 | Closure notice bar at top of pages | Site admin | Edit the `<div class="notice" data-until="YYYY-MM-DD">` near the top of each page; it hides itself after that date. |
 | Text, photos, layout | Site admin | Edit on github.com or push from a clone; Pages redeploys in ~1 minute. |
 
@@ -52,7 +52,7 @@ Behaviour worth knowing:
 - If the sheet can't be reached (or the URLs in `js/content.js` are blank), the pages show the snapshot of events, news and videos written into `news.html`, `index.html` and `learn.html` as of 2026-12-16.
 - If photos stop appearing, check that `DRIVE.folderId` is the ID of the current "Keene Judo Website Photos" folder (not a deleted or replaced one) and that every album folder says *Anyone with the link* under Share → General access.
 - Drive albums appear above the built-in gallery photos (which stay in `img/`). If Drive can't be reached, only the built-in photos show.
-- Photo captions: the file's Drive *description* if set, otherwise the file name. Camera names (IMG_1234, PXL_…, DSC…) get no caption. Photos in an album are ordered by when they were taken; loose photos in the top folder go in a "Recent photos" album, newest first.
+- Photo captions: the file's Drive *description* if set, otherwise the file name. Camera names (IMG_1234, PXL_…, DSC…) get no caption. Photos in an album are ordered by when they were taken; loose photos in the top folder go in a "More photos" album at the very bottom, newest first.
 - After editing `css/site.css` or any `js/*.js`, bump the `?v=` number on their `<link>`/`<script>` tags in every page, or browsers keep serving the cached copy for up to 10 minutes.
 - Upcoming-events data was gathered on 2026-12-16 from the NH Judo events page, USJA, USA Judo and the IJF calendar. It does not refresh itself; new events go in the sheet.
 

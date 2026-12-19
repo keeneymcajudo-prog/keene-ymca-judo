@@ -323,18 +323,26 @@ const DRIVE = {
   }
   const photoTime = f => new Date((f.imageMediaMetadata && f.imageMediaMetadata.time
     ? f.imageMediaMetadata.time.replace(/^(\d{4}):(\d{2}):(\d{2})/, '$1-$2-$3') : '') || f.createdTime);
+  function albumTime(f) {
+    const m = f.name.match(/(?:^|[^\d])((?:19|20)\d\d)(?:[-./](0?[1-9]|1[0-2])(?!\d))?(?!\d)/);
+    if (m && +m[1] <= new Date().getFullYear() + 1) return Date.UTC(+m[1], (m[2] || 1) - 1, 1);
+    return new Date(f.createdTime).getTime();
+  }
   async function loadDriveAlbums() {
     const isImg = "mimeType contains 'image/' and trashed = false";
     const [folders, loose] = await Promise.all([
       driveList(`'${DRIVE.folderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`),
       driveList(`'${DRIVE.folderId}' in parents and ${isImg}`),
     ]);
-    folders.sort((a, b) => new Date(b.createdTime) - new Date(a.createdTime));
+    // Newest album at the top, oldest at the bottom. A year in the folder name
+    // ("2026 Pedro's Challenge", "Clinic in 2000", "NH State 2003-ish", "2003-06 Camp")
+    // sets its place; folders without one count as the date they were made in Drive.
+    folders.sort((a, b) => albumTime(b) - albumTime(a) || new Date(b.createdTime) - new Date(a.createdTime));
     const albums = await Promise.all(folders.map(async f => ({
       title: f.name,
       photos: (await driveList(`'${f.id}' in parents and ${isImg}`)).sort((a, b) => photoTime(a) - photoTime(b)),
     })));
-    if (loose.length) albums.push({ title: 'Recent photos', photos: loose.sort((a, b) => photoTime(b) - photoTime(a)) });
+    if (loose.length) albums.push({ title: 'More photos', photos: loose.sort((a, b) => photoTime(b) - photoTime(a)) });
     return albums.filter(a => a.photos.length).map(a => ({
       title: a.title,
       photos: a.photos.map(p => ({
@@ -364,7 +372,7 @@ const DRIVE = {
     ]));
     wrap.hidden = false;
   }
-  window.KeeneJudo = { renderAlbums, loadDriveAlbums, renderVideos, parseCSV, captionFor, DRIVE };
+  window.KeeneJudo = { renderAlbums, loadDriveAlbums, albumTime, renderVideos, parseCSV, captionFor, DRIVE };
 
   // ---------- run ----------
   const needsEvents = document.getElementById('club-events') || document.querySelector('.events[data-group]') || document.getElementById('hosted-events');
