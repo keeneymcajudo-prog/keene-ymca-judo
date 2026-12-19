@@ -373,6 +373,7 @@ const DRIVE = {
       }),
     ]));
     wrap.hidden = false;
+    document.getElementById('gallery-status')?.remove();
   }
   window.KeeneJudo = { renderAlbums, loadDriveAlbums, albumTime, renderVideos, parseCSV, captionFor, DRIVE };
 
@@ -410,6 +411,9 @@ const DRIVE = {
     load(SHEET.videos).then(renderVideos).catch(() => { /* keep built-in video list */ });
   }
   if (document.getElementById('drive-albums') && DRIVE.apiKey && DRIVE.folderId) {
-    loadDriveAlbums().then(renderAlbums).catch(() => { /* keep built-in gallery only */ });
+    const status = document.getElementById('gallery-status');
+    loadDriveAlbums().then(renderAlbums).catch(() => {
+      if (status) status.textContent = "The photo albums couldn't be loaded right now. Please try again later.";
+    });
   }
 })();
