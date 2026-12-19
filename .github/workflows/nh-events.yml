@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "17 11 * * 1"   # Mondays 11:17 UTC (6:17 am Eastern)
   workflow_dispatch:        # "Run workflow" button on the Actions tab
+  push:                     # also run when the script or this file changes
+    branches: [main]
+    paths:
+      - scripts/nh_events.py
+      - .github/workflows/nh-events.yml
 
 permissions:
   contents: write
