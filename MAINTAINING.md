@@ -89,7 +89,22 @@ The key is visible in the page source; that's expected for a browser key. The re
 - [ ] Turn on two-factor sign-in for the `keeneymcajudo-prog` GitHub account.
 - [ ] Decide the commit author identity for future commits (e.g. the club account's GitHub noreply address).
 
+## To check with Ken (list from Dan, 2026-12-18)
+
+- [ ] Ranks: are the instructors' ranks and dates on `instructors.html` and the home page correct?
+- [ ] The tests / study pages (`study.html`, `gokyo.html`, `nage-waza.html`): are the requirements right?
+- [ ] Videos on the Learning page (from the sheet's Videos tab): right ones, still working?
+- [ ] The editors' guide PDF: does it make sense to him?
+- [ ] Links to other clubs (Element MMA or others)? If yes, they could go on `resources.html`.
+- [ ] History wording: the home page says Ken "started the Keene YMCA Judo club with his brother in 1975", but judo has been at the Y since 1955, started by John Stevenson. Reword once the club history is written.
+
+## Dan is writing
+
+- A Sensei's Corner blog post.
+- Judo history pages, the About text and the club history (judo at the Keene Y since 1955, started by John Stevenson).
+
 ## Ideas for later
 
 - Written-exam mode for the study page (a printable/on-screen test in the USJA paper-exam format). Not needed now (Dan, 2026-12-18); may revisit.
 - Technical checklist per rank for the study page, built from the technical demonstration lists in the USJA rank exam forms (throws, counters, pins and escapes, chokes, arm locks, etc.). Parked 2026-12-18.
+- A reading list (could be a Sensei's Corner post instead of a page).
