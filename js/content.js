@@ -337,9 +337,11 @@ const DRIVE = {
     // Newest album at the top, oldest at the bottom. A year in the folder name
     // ("2026 Pedro's Challenge", "Clinic in 2000", "NH State 2003-ish", "2003-06 Camp")
     // sets its place; folders without one count as the date they were made in Drive.
-    folders.sort((a, b) => albumTime(b) - albumTime(a) || new Date(b.createdTime) - new Date(a.createdTime));
+    // A folder whose name starts with * ("*On the mat") is pinned above the rest.
+    const pinned = f => /^\s*\*/.test(f.name);
+    folders.sort((a, b) => pinned(b) - pinned(a) || albumTime(b) - albumTime(a) || new Date(b.createdTime) - new Date(a.createdTime));
     const albums = await Promise.all(folders.map(async f => ({
-      title: f.name,
+      title: f.name.replace(/^\s*\*\s*/, ''),
       photos: (await driveList(`'${f.id}' in parents and ${isImg}`)).sort((a, b) => photoTime(a) - photoTime(b)),
     })));
     if (loose.length) albums.push({ title: 'More photos', photos: loose.sort((a, b) => photoTime(b) - photoTime(a)) });
