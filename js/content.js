@@ -102,6 +102,33 @@ const DRIVE = {
     }).filter(e => e.start && e.name && e.end >= today)
       .sort((a, b) => a.start - b.start);
   }
+  // NH Judo's schedule, saved weekly by scripts/nh_events.py (GitHub Actions)
+  // into data/nh-events.json. Only used for the New England list.
+  async function loadNHEvents() {
+    try {
+      const r = await fetch('data/nh-events.json', { cache: 'no-cache' });
+      if (!r.ok) return [];
+      const data = await r.json();
+      return (data.events || []).map(e => {
+        const start = parseDate(e.start), end = parseDate(e.end) || start;
+        return { start, end, label: e.label || (start ? rangeLabel(start, end) : ''), name: e.name, where: e.where,
+          link: e.link, group: 'new england', hosted: false, source: 'NH Judo', flyer: '', auto: true };
+      }).filter(e => e.start && e.name && e.end >= today);
+    } catch (e) { return []; }
+  }
+  // Sheet rows win: an NH Judo event is dropped when the sheet has an event on
+  // overlapping dates whose name shares a distinctive word ("Pedro's Challenge" vs
+  // "Jimmy Pedro's Judo Challenge").
+  const COMMON = new Set(['judo', 'the', 'and', 'tournament', 'open', 'championship', 'championships', 'invitational', 'clinic', 'cup', 'shiai']);
+  const words = n => new Set((n || '').toLowerCase().split(/[^a-z0-9']+/).filter(w => w.length > 2 && !COMMON.has(w)));
+  function mergeEvents(sheet, nh) {
+    const extra = nh.filter(e => !sheet.some(s => {
+      if (s.start > e.end || e.start > s.end) return false;   // dates don't overlap
+      const a = words(s.name), b = words(e.name);
+      return [...b].some(w => a.has(w)) || (!a.size && !b.size);
+    }));
+    return [...sheet, ...extra].sort((a, b) => a.start - b.start);
+  }
   // Fallback: read the events already written into news.html.
   async function eventsFromNewsPage() {
     const r = await fetch('news.html', { cache: 'no-cache' });
@@ -110,6 +137,7 @@ const DRIVE = {
       const end = parseDate(li.dataset.end);
       return { start: end, end, label: li.querySelector('time')?.textContent.trim(),
         name: li.querySelector('a')?.textContent.trim(), where: li.querySelector('.where')?.textContent.trim(),
+        link: li.querySelector('a')?.getAttribute('href') || '', source: li.querySelector('.src')?.textContent.trim() || '',
         hosted: li.hasAttribute('data-hosted') };
     }).filter(e => e.end && e.end >= today);
   }
@@ -343,13 +371,21 @@ const DRIVE = {
   const needsNews = document.getElementById('news-recent') || document.getElementById('home-news');
 
   if (needsEvents) {
-    load(SHEET.events).then(rows => {
+    const hasLists = !!document.querySelector('.events[data-group]');
+    const nh = hasLists ? loadNHEvents() : Promise.resolve([]);
+    load(SHEET.events).then(async rows => {
       const ev = eventsFromRows(rows);
-      renderEventLists(ev); renderBanner(ev); renderHosted(ev);
+      renderBanner(ev); renderHosted(ev);
+      if (hasLists) renderEventLists(mergeEvents(ev, await nh));
     }).catch(async () => {
-      // Sheet not available: banner and hosted list fall back to the events in news.html.
-      if (document.getElementById('club-events') || document.getElementById('hosted-events')) {
-        try { const ev = await eventsFromNewsPage(); renderBanner(ev); renderHosted(ev); } catch (e) { renderHosted([]); }
+      // Sheet not available: everything falls back to the events in news.html
+      // (plus the NH Judo list on the News page).
+      let ev = [];
+      try { ev = await eventsFromNewsPage(); } catch (e) { /* none */ }
+      renderBanner(ev); renderHosted(ev);
+      if (hasLists) {
+        const extra = await nh;
+        if (extra.length) renderEventLists(mergeEvents(ev.map(e => ({ ...e, group: 'new england' })), extra));
       }
     });
   }

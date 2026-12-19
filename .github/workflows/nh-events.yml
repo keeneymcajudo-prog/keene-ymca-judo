@@ -1,0 +1,40 @@
+# Weekly: read the NH Judo schedule and save the Northeast events to
+# data/nh-events.json (shown in the New England list on news.html).
+# If the page can't be read, the run fails, GitHub emails the account owner,
+# and the site keeps the last good list.
+name: NH Judo events
+
+on:
+  schedule:
+    - cron: "17 11 * * 1"   # Mondays 11:17 UTC (6:17 am Eastern)
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nh-events
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch NH Judo schedule
+        run: python3 scripts/nh_events.py data/nh-events.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/nh-events.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nh-events.json
+          git commit -m "Update NH Judo events"
+          git push

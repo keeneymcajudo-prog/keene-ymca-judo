@@ -1,0 +1,62 @@
+{
+ "source": "http://www.jamesemiller.com/schedule.html",
+ "checked": "2026-12-18",
+ "events": [
+  {
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "label": "Jan 30",
+   "name": "Referee Clinic",
+   "where": "Keene, NH",
+   "link": "http://www.jamesemiller.com/schedule.html"
+  },
+  {
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "label": "Feb 6",
+   "name": "Keene YMCA Shiai",
+   "where": "Keene, NH",
+   "link": "http://www.jamesemiller.com/schedule.html"
+  },
+  {
+   "start": "2027-02-14",
+   "end": "2027-02-21",
+   "label": "Feb 14 or 21",
+   "name": "Referee/CARE/Smoothcomp - Mock Matches",
+   "where": "UNH, Durham, NH",
+   "link": "http://www.jamesemiller.com/schedule.html"
+  },
+  {
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "label": "Feb 28",
+   "name": "Wildcat Invitational",
+   "where": "UNH, Durham, NH",
+   "link": "http://www.jamesemiller.com/schedule.html"
+  },
+  {
+   "start": "2027-03-13",
+   "end": "2027-03-13",
+   "label": "Mar 13",
+   "name": "Pedro's Challenge",
+   "where": "St. John's Prep, Danvers, MA",
+   "link": "http://www.jamesemiller.com/schedule.html"
+  },
+  {
+   "start": "2027-04-25",
+   "end": "2027-04-25",
+   "label": "Apr 25",
+   "name": "NH Kata Festival",
+   "where": "UNH, Durham, NH",
+   "link": "http://www.jamesemiller.com/schedule.html"
+  },
+  {
+   "start": "2027-05-02",
+   "end": "2027-05-02",
+   "label": "May 2",
+   "name": "Battle in The Square",
+   "where": "Tarrytown, NY",
+   "link": "http://www.jamesemiller.com/schedule.html"
+  }
+ ]
+}
