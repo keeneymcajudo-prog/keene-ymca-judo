@@ -1,7 +1,15 @@
 {
  "source": "http://www.jamesemiller.com/schedule.html",
- "checked": "2026-12-19",
+ "checked": "2026-12-21",
  "events": [
+  {
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "label": "Jan 16",
+   "name": "Hisayoshi Harasawa Clinic",
+   "where": "Tohoku Judo, Cambridge, MA",
+   "link": "https://tohokujudoclub.regfox.com/harasawa-clinic"
+  },
   {
    "start": "2027-01-30",
    "end": "2027-01-30",
