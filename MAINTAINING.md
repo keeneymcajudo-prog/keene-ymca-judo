@@ -88,10 +88,12 @@ The key is visible in the page source; that's expected for a browser key. The re
 - [ ] Give the guide to Ken. (Sensei's Corner tested live with text, links and a picture, 2026-12-18.)
 - [ ] Turn on two-factor sign-in for the `keeneymcajudo-prog` GitHub account.
 - [ ] Decide the commit author identity for future commits (e.g. the club account's GitHub noreply address).
+- [ ] Sheet: add a **Notices** tab (row 1: Message, Show until, Show from, Link, Heading), then put its published CSV URL in `SHEET.notices` in `js/content.js`. Until then no notice bar shows.
+- [ ] Sheet *How to use* tab: add a line for the Notices tab.
 
 ## To check with Ken (list from Dan, 2026-12-18)
 
-- [ ] Ranks: are the instructors' ranks and dates on `instructors.html` and the home page correct?
+- [ ] Ranks: are the instructors' ranks and dates on `instructors.html` and the home page correct? (The old Google Site says Ken is 7th degree and Dave Segal 2nd; the new site says 8th and 3rd.)
 - [ ] The tests / study pages (`study.html`, `gokyo.html`, `nage-waza.html`): are the requirements right?
 - [ ] Videos on the Learning page (from the sheet's Videos tab): right ones, still working?
 - [ ] The editors' guide PDF: does it make sense to him?
@@ -102,9 +104,6 @@ The key is visible in the page source; that's expected for a browser key. The re
 
 - A Sensei's Corner blog post.
 - Judo history pages, the About text and the club history (judo at the Keene Y since 1955, started by John Stevenson).
-
-- [ ] Sheet: add a **Notices** tab (row 1: Message, Show until, Show from, Link, Heading), then put its published CSV URL in `SHEET.notices` in `js/content.js`. Until then no notice bar shows.
-- [ ] Sheet *How to use* tab: add a line for the Notices tab.
 
 ## Ideas for later
 
