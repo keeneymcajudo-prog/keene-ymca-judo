@@ -7,7 +7,7 @@ const SHEET = {
   events: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=228165672&single=true&output=csv',  // published CSV URL of the "Events" tab
   news: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=1311888714&single=true&output=csv',    // published CSV URL of the "News" tab
   videos: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=1283431501&single=true&output=csv',  // published CSV URL of the "Videos" tab
-  notices: '',  // published CSV URL of the "Notices" tab (the bar at the top of every page)
+  notices: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=59956823&single=true&output=csv',  // published CSV URL of the "Notices" tab (the bar at the top of every page)
 };
 
 // Gallery albums come from a shared Google Drive folder: each folder inside it

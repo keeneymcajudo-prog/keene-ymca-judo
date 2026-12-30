@@ -88,7 +88,7 @@ The key is visible in the page source; that's expected for a browser key. The re
 - [ ] Give the guide to Ken. (Sensei's Corner tested live with text, links and a picture, 2026-12-18.)
 - [ ] Turn on two-factor sign-in for the `keeneymcajudo-prog` GitHub account.
 - [ ] Decide the commit author identity for future commits (e.g. the club account's GitHub noreply address).
-- [ ] Sheet: add a **Notices** tab (row 1: Message, Show until, Show from, Link, Heading), then put its published CSV URL in `SHEET.notices` in `js/content.js`. Until then no notice bar shows.
+- [x] Sheet: **Notices** tab created (gid 59956823) and connected in `SHEET.notices` (2026-12-29).
 - [ ] Sheet *How to use* tab: add a line for the Notices tab.
 
 ## To check with Ken (list from Dan, 2026-12-18)
