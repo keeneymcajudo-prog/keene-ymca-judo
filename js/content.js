@@ -7,6 +7,7 @@ const SHEET = {
   events: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=228165672&single=true&output=csv',  // published CSV URL of the "Events" tab
   news: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=1311888714&single=true&output=csv',    // published CSV URL of the "News" tab
   videos: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIDv0u38jUTwY7664zveUP8HpeXvPJMwVa6zQzC0BhAL3Cp_DZiS3eReueoBJ3F3O_reza6EwJ97fI/pub?gid=1283431501&single=true&output=csv',  // published CSV URL of the "Videos" tab
+  notices: '',  // published CSV URL of the "Notices" tab (the bar at the top of every page)
 };
 
 // Gallery albums come from a shared Google Drive folder: each folder inside it
@@ -375,9 +376,34 @@ const DRIVE = {
     wrap.hidden = false;
     document.getElementById('gallery-status')?.remove();
   }
-  window.KeeneJudo = { renderAlbums, loadDriveAlbums, albumTime, renderVideos, parseCSV, captionFor, DRIVE };
+  // ---------- notices (bar at the top of every page) ----------
+  // Notices tab columns: Message, Show until, Show from (optional), Link (optional),
+  // Heading (optional, default "Schedule note"). A row shows from its "Show from"
+  // date (or right away) through the end of its "Show until" date (or until deleted).
+  function renderNotices(rows) {
+    const live = rows.filter(r => {
+      if (!r.message) return false;
+      const from = parseDate(r['show from']), until = parseDate(r['show until']);
+      return (!from || from <= today) && (!until || until >= today);
+    });
+    if (!live.length) return;
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    for (const r of live) {
+      const bar = el('div', 'notice'); bar.setAttribute('role', 'status');
+      const wrap = el('div', 'wrap');
+      const text = el('span', null, r.message);
+      const href = safeLink(r.link);
+      if (href) { text.append(' '); text.append(link('More info', href)); }
+      wrap.append(el('strong', null, r.heading || 'Schedule note'), text);
+      bar.append(wrap);
+      header.before(bar);
+    }
+  }
+  window.KeeneJudo = { renderNotices, renderAlbums, loadDriveAlbums, albumTime, renderVideos, parseCSV, captionFor, DRIVE };
 
   // ---------- run ----------
+  if (SHEET.notices) load(SHEET.notices).then(renderNotices).catch(() => { /* no notice */ });
   const needsEvents = document.getElementById('club-events') || document.querySelector('.events[data-group]') || document.getElementById('hosted-events');
   const needsNews = document.getElementById('news-recent') || document.getElementById('home-news');
 

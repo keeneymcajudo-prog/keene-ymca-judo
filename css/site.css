@@ -91,6 +91,7 @@ p { margin: 0 0 1em; }
 .notice .wrap { padding-top: 10px; padding-bottom: 10px; display: flex; gap: 10px; align-items: baseline; }
 .notice strong { color: #ffb4ab; white-space: nowrap; }
 .notice:empty, .notice[hidden] { display: none; }
+.notice a { color: #fff; text-decoration: underline; white-space: nowrap; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; color: #fff; background: var(--mat-dark); overflow: hidden; }
@@ -376,3 +377,4 @@ details.archive summary { cursor: pointer; font-weight: 700; color: var(--mat); 
 .sensei-latest { margin-top: 24px; }
 .sensei-latest h3 a { color: var(--ink); text-decoration: none; }
 .sensei-latest h3 a:hover { color: var(--red); }
+.notice + .notice { border-top: 1px solid rgba(255,255,255,.15); }

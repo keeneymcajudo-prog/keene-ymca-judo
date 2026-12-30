@@ -43,7 +43,7 @@ flowchart LR
 | Add a video | Ken / any editor | Add a row on the sheet's **Videos** tab (category, title, link). A new category makes a new box on the Learning page. |
 | Write a Sensei's Corner post | Ken | Create a Google Doc in the "Sensei's Corner" folder. The doc's name is the title; the date is the day it was created, or start the name with a date (`2026-11-14 Fall tournament`) to set it. Headings, bold, italics, lists, links (e.g. to a Keene Sentinel article) and pictures carry over. Start the name with `Draft` to keep it hidden until it's ready. Shows on the site as soon as it's saved. |
 | Add photos | Ken / any editor | Drop them into a folder inside "Keene Judo Website Photos". Each folder is a Gallery album; the file name is the caption. Albums are newest at the top, oldest at the bottom, placed by the year in the folder name ("2026 Pedro's Challenge", "Clinic in 2000", "2003-06 Camp" for a month too); a folder with no year counts as the date it was created in Drive. A folder whose name starts with `*` ("*On the mat") is pinned at the top; the `*` isn't shown. |
-| Closure notice bar at top of pages | Site admin | Edit the `<div class="notice" data-until="YYYY-MM-DD">` near the top of each page; it hides itself after that date. |
+| Closure / schedule note bar at top of every page | Ken / any editor | Sheet, **Notices** tab: Message, Show until, Show from (optional), Link (optional), Heading (optional, default "Schedule note"). Each row showing today gets its own bar; it disappears after *Show until*. URL in `SHEET.notices` in `js/content.js` (since 2026-12-29). |
 | Text, photos, layout | Site admin | Edit on github.com or push from a clone; Pages redeploys in ~1 minute. |
 
 Behaviour worth knowing:
@@ -102,6 +102,9 @@ The key is visible in the page source; that's expected for a browser key. The re
 
 - A Sensei's Corner blog post.
 - Judo history pages, the About text and the club history (judo at the Keene Y since 1955, started by John Stevenson).
+
+- [ ] Sheet: add a **Notices** tab (row 1: Message, Show until, Show from, Link, Heading), then put its published CSV URL in `SHEET.notices` in `js/content.js`. Until then no notice bar shows.
+- [ ] Sheet *How to use* tab: add a line for the Notices tab.
 
 ## Ideas for later
 
